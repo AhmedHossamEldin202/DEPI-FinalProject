@@ -1,5 +1,6 @@
 package Authentication;
 
+import base.DriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
@@ -11,10 +12,7 @@ import org.testng.annotations.Test;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Authentication {
-    WebDriver driver = new FirefoxDriver();
-    String url = "https://bstackdemo.com/";
-
+public class Authentication extends DriverManager {
     private List<String> getProductsImgSrc() {
         List<WebElement> images = driver.findElements(By.cssSelector(".shelf-item__thumb img"));
         List<String> imgSrc = new ArrayList<>();
@@ -51,14 +49,11 @@ public class Authentication {
     }
 
     private void waitOpenNewPage() throws InterruptedException {
-        Thread.sleep(2000);
+        Thread.sleep(500);
     }
 
     @Test
     public void tcAuth001_successfulLoginWithImages() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         // click on sign in button
@@ -84,9 +79,6 @@ public class Authentication {
 
     @Test
     public void tcAuth002_successfulLoginWithOutImages() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         // click on sign in button
@@ -112,9 +104,6 @@ public class Authentication {
 
     @Test
     public void tcAuth003_successfulLoginWithExistingOrders() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         // click on sign in button
@@ -141,9 +130,6 @@ public class Authentication {
 
     @Test
     public void tcAuth004_successfulLoginWithExistingWishlist() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         // click on sign in button
@@ -170,10 +156,7 @@ public class Authentication {
 
     @Test
     public void tcAuth005_failLoginWithLockedUser() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
-        waitOpenNewPage();
+    waitOpenNewPage();
 
         // click on sign in button
         driver.findElement(By.id("signin")).click();
@@ -201,9 +184,6 @@ public class Authentication {
 
     @Test
     public void tcAuth006_failLoginWithBlankUserNameAndShowApiError() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         // click on sign in button
@@ -228,9 +208,6 @@ public class Authentication {
 
     @Test
     public void tcAuth007_failLoginWithInvalidUserNameAndShowApiError() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         // click on sign in button
@@ -259,9 +236,6 @@ public class Authentication {
 
     @Test
     public void tcAuth008_failLoginWithInCorrectUserNameAndShowApiError() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         // click on sign in button
@@ -290,9 +264,6 @@ public class Authentication {
 
     @Test
     public void tcAuth011_failLoginWithInvalidPasswordAndShowApiError() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         // click on sign in button
@@ -321,9 +292,6 @@ public class Authentication {
 
     @Test
     public void tcAuth012_successfulLoginWithImagesTwoTimes() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         for(int i = 0; i < 2; ++i) {
@@ -355,9 +323,6 @@ public class Authentication {
 
     @Test
     public void tcAuth013_successfulLoginWithImagesAndWithoutImages() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         String[] userNames = {"demouser", "fav_user"};
@@ -390,9 +355,6 @@ public class Authentication {
 
     @Test
     public void tcAuth014_failLoginWithBlankPasswordAndShowApiError() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         // click on sign in button
@@ -422,9 +384,6 @@ public class Authentication {
 
     @Test
     public void tcAuth016_verifyCartClearWhenLogout() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         // click on sign in button
@@ -460,9 +419,6 @@ public class Authentication {
 
     @Test
     public void tcAuth017_verifyRedirectionToSigningWhenPressOrdersWithoutLogging() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         // click on orders
@@ -480,9 +436,6 @@ public class Authentication {
 
     @Test
     public void tcAuth018_cartQuantityUpdatedWhenReSigning() throws InterruptedException {
-        // open home page
-        driver.get(url);
-
         waitOpenNewPage();
 
         Integer beforeReSignin = -1, afterReSignin = -1;
