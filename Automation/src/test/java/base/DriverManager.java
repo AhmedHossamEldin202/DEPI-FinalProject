@@ -8,8 +8,8 @@ import org.testng.annotations.BeforeMethod;
 
 public class DriverManager {
 
-    private WebDriver driver;
-    private String homePageURL = "https://bstackdemo.com/";
+    protected WebDriver driver;
+    protected String homePageURL = "https://bstackdemo.com/";
 
     @BeforeClass
     protected void initDriver() {
