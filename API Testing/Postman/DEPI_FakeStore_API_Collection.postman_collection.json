@@ -1,0 +1,1397 @@
+{
+  "info": {
+    "_postman_id": "9784b166-a3f8-42c3-845a-e63d22a3ab7c",
+    "name": "DEPI_FakeStore_API_Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60235763",
+    "_collection_link": "https://go.postman.co/collection/60235763-9784b166-a3f8-42c3-845a-e63d22a3ab7c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01_Authentication",
+      "item": [
+        {
+          "name": "API_AUTH_001 - Valid Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200 or 201\", function () {\r\n    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r\n});\r\n\r\npm.test(\"Response contains valid token\", function () {\r\n    const jsonData = pm.response.json();\r\n    pm.expect(jsonData).to.have.property(\"token\");\r\n    pm.expect(jsonData.token).to.be.a(\"string\").and.not.be.empty;\r\n    pm.environment.set(\"token\", jsonData.token);\r\n});\r\n\r\npm.test(\"Response time is under 2000ms\", function () {\r\n    pm.expect(pm.response.responseTime).to.be.below(2000);\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"mor_2314\",\r\n  \"password\": \"83r5^_\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_AUTH_002 — Invalid Password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401 Unauthorized\", function () {\r",
+                  "    pm.response.to.have.status(401);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response does not contain token\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.not.include(\"token\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"mor_2314\",\r\n  \"password\": \"wrong_password_123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_AUTH_003 — Non-existent Username",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401 Unauthorized\", function () {\r",
+                  "    pm.response.to.have.status(401);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response does not contain token\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.not.include(\"token\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"non_existent_user_99\",\r\n  \"password\": \"83r5^_\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_AUTH_004 — Empty Body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400 Bad Request\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Error message returned\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.not.be.empty;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_AUTH_005 — Unsupported Method",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404 or 405\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([404, 405]);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02_Products",
+      "item": [
+        {
+          "name": "API_PROD_001 — Get All Products & Schema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is a non-empty array with valid product schema\", function () {\r",
+                  "    const products = pm.response.json();\r",
+                  "    pm.expect(products).to.be.an(\"array\").and.not.be.empty;\r",
+                  "    const item = products[0];\r",
+                  "    pm.expect(item).to.include.all.keys(\"id\", \"title\", \"price\", \"category\", \"description\", \"image\");\r",
+                  "    pm.expect(item.id).to.be.a(\"number\");\r",
+                  "    pm.expect(item.price).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is under 2000ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_PROD_002 — Get Single Product (Valid ID)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Returned product has ID 1 and valid fields\", function () {\r",
+                  "    const product = pm.response.json();\r",
+                  "    pm.expect(product.id).to.eql(1);\r",
+                  "    pm.expect(product.title).to.be.a(\"string\").and.not.be.empty;\r",
+                  "    pm.expect(product.price).to.be.a(\"number\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_PROD_003 — Get Single Product (Invalid ID — Negative)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Invalid ID returns 404 or empty/null body\", function () {\r",
+                  "    const text = pm.response.text().trim();\r",
+                  "    const isNotFoundOrEmpty = pm.response.code === 404 || text === \"\" || text === \"null\";\r",
+                  "    pm.expect(isNotFoundOrEmpty).to.be.true;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_PROD_004 — Get Products with Limit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Returned array length equals 5\", function () {\r",
+                  "    const products = pm.response.json();\r",
+                  "    pm.expect(products).to.be.an(\"array\").with.lengthOf(5);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?limit=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_PROD_005 — Get Products Sorted Desc",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Products are sorted in descending order by ID\", function () {\r",
+                  "    const products = pm.response.json();\r",
+                  "    pm.expect(products.length).to.be.above(1);\r",
+                  "    pm.expect(products[0].id).to.be.above(products[products.length - 1].id);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?sort=desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_PROD_006 — Get All Categories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is a non-empty array of category strings\", function () {\r",
+                  "    const categories = pm.response.json();\r",
+                  "    pm.expect(categories).to.be.an(\"array\").and.not.be.empty;\r",
+                  "    pm.expect(categories).to.include(\"electronics\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_PROD_007 — Get Products by Valid Category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"All returned products belong to electronics category\", function () {\r",
+                  "    const products = pm.response.json();\r",
+                  "    pm.expect(products).to.be.an(\"array\").and.not.be.empty;\r",
+                  "    products.forEach(function (item) {\r",
+                  "        pm.expect(item.category).to.eql(\"electronics\");\r",
+                  "    });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/category/electronics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "category",
+                "electronics"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_PROD_008 — Get Products by Invalid Category (Negative)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Invalid category returns empty array or 404\", function () {\r",
+                  "    if (pm.response.code === 200) {\r",
+                  "        const products = pm.response.json();\r",
+                  "        pm.expect(products).to.be.an(\"array\").and.be.empty;\r",
+                  "    } else {\r",
+                  "        pm.expect(pm.response.code).to.eql(404);\r",
+                  "    }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/category/invalid_cat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "category",
+                "invalid_cat"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_PROD_009 — Add New Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 or 201\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Created product returns an ID and matching title\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData).to.have.property(\"id\");\r",
+                  "    pm.expect(jsonData.title).to.eql(\"DEPI Wireless Mouse\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"DEPI Wireless Mouse\",\r\n  \"price\": 29.99,\r\n  \"description\": \"Ergonomic wireless optical mouse for testing\",\r\n  \"image\": \"https://i.pravatar.cc\",\r\n  \"category\": \"electronics\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_PROD_010 — Update Product (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Updated product reflects new title and price\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.title).to.eql(\"Updated Mechanical Keyboard\");\r",
+                  "    pm.expect(jsonData.price).to.eql(59.50);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Updated Mechanical Keyboard\",\r\n  \"price\": 59.50,\r\n  \"description\": \"Full update via PUT request\",\r\n  \"image\": \"https://i.pravatar.cc\",\r\n  \"category\": \"electronics\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_PROD_011 — Partial Update Product (PATCH)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Patched fields are updated in response\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.title).to.eql(\"Patched Keyboard Title\");\r",
+                  "    pm.expect(jsonData.price).to.eql(45.00);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Patched Keyboard Title\",\r\n  \"price\": 45.00\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_PROD_012 — Delete Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response confirms deleted product object\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData).to.have.property(\"id\", 6);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/6",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "6"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03_Carts",
+      "item": [
+        {
+          "name": "API_CART_001 — Get All Carts & Schema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {    pm.response.to.have.status(200); }); pm.test(\"Response is a non-empty array with valid cart schema\", function () {    const carts = pm.response.json();    pm.expect(carts).to.be.an(\"array\").and.not.be.empty;    const cart = carts[0];    pm.expect(cart).to.include.all.keys(\"id\", \"userId\", \"date\", \"products\");    pm.expect(cart.products).to.be.an(\"array\"); }); pm.test(\"Response time is under 2000ms\", function () {    pm.expect(pm.response.responseTime).to.be.below(2000); });"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_CART_002 — Get Single Cart (Valid ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Cart ID is 5 and contains products array\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "    pm.expect(cart.id).to.eql(5);\r",
+                  "    pm.expect(cart.products).to.be.an(\"array\").and.not.be.empty;\r",
+                  "    pm.expect(cart.products[0]).to.include.all.keys(\"productId\", \"quantity\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carts/5 ",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "5 "
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_CART_003 — Get Carts with Limit & Sort",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Returns 3 carts sorted descending by ID\", function () {\r",
+                  "    const carts = pm.response.json();\r",
+                  "    pm.expect(carts).to.be.an(\"array\").with.lengthOf(3);\r",
+                  "    pm.expect(carts[0].id).to.be.above(carts[carts.length - 1].id);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carts?limit=3&sort=desc ",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "3"
+                },
+                {
+                  "key": "sort",
+                  "value": "desc "
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_CART_004 — Get Carts by Date Range",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"All returned carts fall within the requested date range\", function () {\r",
+                  "    const carts = pm.response.json();\r",
+                  "    pm.expect(carts).to.be.an(\"array\").and.not.be.empty;\r",
+                  "    const start = new Date(\"2019-12-10\").getTime();\r",
+                  "    const end = new Date(\"2020-10-10T23:59:59Z\").getTime();\r",
+                  "    carts.forEach(function (cart) {\r",
+                  "        const cartDate = new Date(cart.date).getTime();\r",
+                  "        pm.expect(cartDate).to.be.within(start, end);\r",
+                  "    });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carts?startdate=2019-12-10&enddate=2020-10-10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts"
+              ],
+              "query": [
+                {
+                  "key": "startdate",
+                  "value": "2019-12-10"
+                },
+                {
+                  "key": "enddate",
+                  "value": "2020-10-10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_CART_005 — Get Carts by User ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"All returned carts belong to userId 2\", function () {\r",
+                  "    const carts = pm.response.json();\r",
+                  "    pm.expect(carts).to.be.an(\"array\").and.not.be.empty;\r",
+                  "    carts.forEach(function (cart) {\r",
+                  "        pm.expect(cart.userId).to.eql(2);\r",
+                  "    });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carts/user/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "user",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_CART_006 — Add New Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 or 201\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "pm.test(\"Created cart returns ID and matching userId\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "    pm.expect(cart).to.have.property(\"id\");\r",
+                  "    pm.expect(cart.userId).to.eql(5);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": 5,\r\n  \"date\": \"2026-11-22\",\r\n  \"products\": [\r\n    { \"productId\": 5, \"quantity\": 1 },\r\n    { \"productId\": 1, \"quantity\": 5 }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_CART_007 — Update Cart (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Updated cart reflects userId 3 and updated products\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "    pm.expect(cart.userId).to.eql(3);\r",
+                  "    pm.expect(cart.products).to.be.an(\"array\").with.lengthOf(1);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userId\": 3,\r\n  \"date\": \"2026-11-22\",\r\n  \"products\": [\r\n    { \"productId\": 1, \"quantity\": 3 }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carts/7 ",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "7 "
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_CART_008 — Delete Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Response confirms deleted cart ID 6\", function () {\r",
+                  "    const cart = pm.response.json();\r",
+                  "    pm.expect(cart).to.have.property(\"id\", 6);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carts/6",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "carts",
+                "6"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04_Users",
+      "item": [
+        {
+          "name": "API_USER_001 — Get All Users & Nested Schema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Response is a non-empty array with valid nested user schema\", function ()\r",
+                  "{\r",
+                  "const users = pm.response.json();\r",
+                  "pm.expect(users).to.be.an(\"array\").and.not.be.empty;\r",
+                  "const user = users[0];\r",
+                  "pm.expect(user).to.include.all.keys(\"id\", \"email\", \"username\", \"name\",\r",
+                  "\"address\", \"phone\");\r",
+                  "pm.expect(user.name).to.include.all.keys(\"firstname\", \"lastname\");\r",
+                  "pm.expect(user.address).to.include.all.keys(\"city\", \"street\", \"zipcode\",\r",
+                  "\"geolocation\");\r",
+                  "});\r",
+                  "pm.test(\"Response time is under 2000ms\", function () {\r",
+                  "pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_USER_002 — Get Single User (Valid ID)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Returned user has ID 1 and valid contact info\", function () {\r",
+                  "const user = pm.response.json();\r",
+                  "pm.expect(user.id).to.eql(1);\r",
+                  "pm.expect(user.email).to.be.a(\"string\").and.include(\"@\");\r",
+                  "pm.expect(user.username).to.be.a(\"string\").and.not.be.empty;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_USER_003 — Get Single User (Invalid ID — Negative)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Invalid user ID returns 404 or empty/null body\", function () {\r",
+                  "const text = pm.response.text().trim();\r",
+                  "const isNotFoundOrEmpty = pm.response.code === 404 || text === \"\" || text ===\r",
+                  "\"null\";\r",
+                  "pm.expect(isNotFoundOrEmpty).to.be.true;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_USER_004 — Get Users with Limit & Sort",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Returns 3 users sorted descending by ID\", function () {\r",
+                  "const users = pm.response.json();\r",
+                  "pm.expect(users).to.be.an(\"array\").with.lengthOf(3);\r",
+                  "pm.expect(users[0].id).to.be.above(users[users.length - 1].id);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?limit=3&sort=desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "3"
+                },
+                {
+                  "key": "sort",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_USER_005 — Add New User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 or 201\", function () {\r",
+                  "pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "pm.test(\"Created user returns an ID\", function () {\r",
+                  "const user = pm.response.json();\r",
+                  "pm.expect(user).to.have.property(\"id\");\r",
+                  "pm.expect(user.id).to.be.a(\"number\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"email\": \"depi.tester@example.com\",\r\n\"username\": \"depi_qc_user\",\r\n\"password\": \"Test@1234\",\r\n\"name\": {\r\n\"firstname\": \"Ahmed\",\r\n\"lastname\": \"Tester\"\r\n},\r\n\"address\": {\r\n\"city\": \"Cairo\",\r\n\"street\": \"Tahrir St\",\r\n\"number\": 10,\r\n\"zipcode\": \"11511\",\r\n\"geolocation\": {\r\n\"lat\": \"30.0444\",\r\n\"long\": \"31.2357\"\r\n}\r\n},\r\n\"phone\": \"01000000000\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_USER_006 — Update User (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Updated user reflects new email and username\", function () {\r",
+                  "const user = pm.response.json();\r",
+                  "pm.expect(user.email).to.eql(\"updated.user@example.com\");\r",
+                  "pm.expect(user.username).to.eql(\"updated_qc_user\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"email\": \"updated.user@example.com\",\r\n\"username\": \"updated_qc_user\",\r\n\"password\": \"NewPass@123\",\r\n\"name\": {\r\n\"firstname\": \"Updated\",\r\n\"lastname\": \"User\"\r\n},\r\n\"address\": {\r\n\"city\": \"Alexandria\",\r\n\"street\": \"Corniche Rd\",\r\n\"number\": 25,\r\n\"zipcode\": \"21500\",\r\n\"geolocation\": {\r\n\"lat\": \"31.2001\",\r\n\"long\": \"29.9187\"\r\n}\r\n},\r\n\"phone\": \"01200000000\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API_USER_007 — Delete User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Response confirms deleted user ID 6\", function () {\r",
+                  "const user = pm.response.json();\r",
+                  "pm.expect(user).to.have.property(\"id\", 6);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/6",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "6"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
