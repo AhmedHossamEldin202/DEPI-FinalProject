@@ -1,6 +1,6 @@
 package Product_Catalog.hooks;
 
-import Product_Catalog.base.DriverManager;
+import base.DriverManager;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 

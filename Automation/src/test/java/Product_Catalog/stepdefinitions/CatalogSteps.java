@@ -1,6 +1,6 @@
 package Product_Catalog.stepdefinitions;
 
-import Product_Catalog.base.DriverManager;
+import base.DriverManager;
 import Product_Catalog.pages.CatalogPage;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
