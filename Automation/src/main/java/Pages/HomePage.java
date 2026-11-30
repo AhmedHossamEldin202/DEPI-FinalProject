@@ -1,0 +1,77 @@
+package Pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
+import java.util.List;
+
+public class HomePage {
+    WebDriver driver;
+    public HomePage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    // locators
+    private By signinButton     = By.cssSelector("#signin");
+    private By favouritesButton = By.cssSelector("#favourites");
+    private By ordersButton     = By.cssSelector("#orders");
+    private By offersButton     = By.cssSelector("#offers");
+    private By cartFlyoutButton = By.cssSelector(".bag.bag--float-cart-closed");
+    private By imageThumb       = By.cssSelector(".shelf-item__thumb img");
+    private By favIcon          = By.cssSelector(".Button.clicked");
+    private By cartQuantity     = By.cssSelector(".float-cart span .bag__quantity");
+
+    private void addToCartButton(int id) {
+        String select = "[id='" + id + "'] .shelf-item__buy-btn";
+        driver.findElement(By.cssSelector(select)).click();
+    }
+    private void addToFavourites(int id) {
+        String select = "[id='" + id + "'] .shelf-stopper .MuiButtonBase-root.MuiIconButton-root.Button";
+        driver.findElement(By.cssSelector(select)).click();
+    }
+
+    // actions
+    public LoginPage clickOnSigninButton() {
+        driver.findElement(signinButton).click();
+        return new LoginPage(driver);
+    }
+
+    public void clickOnFavouritesButton() {
+        driver.findElement(favouritesButton).click();
+    }
+
+    public void clickOnOrdersButton() {
+        driver.findElement(ordersButton).click();
+    }
+
+    public void clickOnOffersButton() {
+        driver.findElement(offersButton).click();
+    }
+
+    public void clickOnCartFlyoutButton() {
+        driver.findElement(cartFlyoutButton).click();
+    }
+
+    public void addToCartByNumberOfProducts(int numberOfProducts) {
+        for (int i = 1; i <= numberOfProducts; ++i)
+            addToCartButton(i);
+    }
+
+    public void addToFavouritesByNumberOfProducts(int numberOfProducts) {
+        for (int i = 1; i <= numberOfProducts; ++i)
+            addToFavourites(i);
+    }
+
+    public List<WebElement> getThumbs() {
+        return driver.findElements(imageThumb);
+    }
+
+    public List<WebElement> getFavourites() {
+        return driver.findElements(favIcon);
+    }
+
+    public int getCartQuantity() {
+        return Integer.parseInt(driver.findElement(cartQuantity).getText());
+    }
+}
