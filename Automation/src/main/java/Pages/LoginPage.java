@@ -1,5 +1,6 @@
 package Pages;
 
+import io.cucumber.java.zh_cn.假如;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
@@ -35,5 +36,10 @@ public class LoginPage {
 
     public String getApiMessage() {
         return driver.findElement(apiMessage).getText();
+    }
+
+    // waits
+    public void waitForLoginForm() throws InterruptedException {
+        WaitHelper.waitForElement(driver, userNameLabel, 15);
     }
 }

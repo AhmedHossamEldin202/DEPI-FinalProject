@@ -1,8 +1,11 @@
 package Checkout;
 
+import Pages.CheckoutPage;
+import Pages.ConfirmationPage;
+import Pages.HomePage;
+import Pages.LoginPage;
+import Pages.OrdersPage;
 import base.DriverManager;
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -15,155 +18,96 @@ public class Checkout extends DriverManager {
         Thread.sleep(1000);
     }
 
-    private void waitForElement(By locator, int seconds) throws InterruptedException {
-        // check every half second until the element is shown (stop after the given seconds)
-        for (int i = 0; i < seconds * 2; ++i) {
-            List<WebElement> elements = driver.findElements(locator);
-            if (!elements.isEmpty() && elements.get(0).isDisplayed()) {
-                return;
-            }
-            Thread.sleep(500);
-        }
-    }
+    private HomePage login(String userName) throws InterruptedException {
+        HomePage homePage = new HomePage(driver);
 
-    private int getCartQuantity() {
-        return Integer.parseInt(driver.findElement(By.cssSelector(".float-cart span .bag__quantity")).getText());
-    }
-
-    private boolean isExistConfirmation() {
-        // check if confirmation message shown
-        List<WebElement> confirmation = driver.findElements(By.id("confirmation-message"));
-        return ! confirmation.isEmpty();
-    }
-
-    private WebElement getContinueShoppingButton() throws InterruptedException {
-        // try for 10 seconds until continue shopping button is shown
-        for (int i = 0; i < 20; ++i) {
-            // get all buttons in the page
-            List<WebElement> buttons = driver.findElements(By.cssSelector("button"));
-
-            // search for continue shopping button (ignore capital or small letters)
-            for (WebElement button : buttons) {
-                if (button.getText().toLowerCase().contains("continue shopping")) {
-                    return button;
-                }
-            }
-            Thread.sleep(500);
-        }
-        return null;
-    }
-
-    private int getOrdersCount() throws InterruptedException {
-        // wait until orders link is shown
-        waitForElement(By.id("orders"), 15);
-
-        // click on orders
-        driver.findElement(By.id("orders")).click();
-
-        // wait until orders are shown (stop after 8 seconds if there are no orders)
-        waitForElement(By.cssSelector(".order"), 8);
-
-        // get number of orders in orders page
-        return driver.findElements(By.cssSelector(".order")).size();
-    }
-
-    private void login(String userName) throws InterruptedException {
         // wait until home page is loaded
-        waitForElement(By.id("signin"), 15);
+        homePage.waitForSigninButton();
 
         // click on log out button if user is already logged in
-        String signInText = driver.findElement(By.id("signin")).getText().toLowerCase().replace(" ", "");
-        if (signInText.contains("logout")) {
-            driver.findElement(By.id("signin")).click();
+        if (homePage.getSigninButtonText().toLowerCase().replace(" ", "").contains("logout")) {
+            homePage.clickOnSigninButton();
             waitOpenNewPage();
         }
 
         // click on sign in button
-        driver.findElement(By.id("signin")).click();
+        LoginPage loginPage = homePage.clickOnSigninButton();
 
         // wait until sign in form is shown
-        waitForElement(By.id("username"), 15);
+        loginPage.waitForLoginForm();
 
-        // write username in username field
-        driver.findElement(By.id("username")).click();
-        driver.findElement(By.cssSelector("#username input")).sendKeys(userName, Keys.ENTER);
-
-        // write testingisfun99 in password field
-        driver.findElement(By.id("password")).click();
-        driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
-
-        // click on login
-        driver.findElement(By.id("login-btn")).click();
+        // write username and password then click on login
+        loginPage.setUserNameInput(userName);
+        loginPage.setPasswordInput("testingisfun99");
+        loginPage.clickOnLoginButton();
 
         // wait until user is logged in (username shown in header)
-        waitForElement(By.cssSelector(".username"), 15);
+        homePage.waitForUserName();
+
+        return homePage;
     }
 
-    private void goToShippingForm() throws InterruptedException {
+    private CheckoutPage goToShippingForm() throws InterruptedException {
         // login with demouser
-        login("demouser");
+        HomePage homePage = login("demouser");
 
         // wait until products are shown
-        waitForElement(By.cssSelector(".shelf-item__buy-btn"), 15);
+        homePage.waitForProducts();
 
         // add product (id = 1) in cart
-        driver.findElement(By.cssSelector(".shelf-item__buy-btn")).click();
+        homePage.addToCartByNumberOfProducts(1);
 
-        // wait until checkout button is shown in cart
-        waitForElement(By.cssSelector(".buy-btn"), 15);
-
-        // click on checkout button in cart
-        driver.findElement(By.cssSelector(".buy-btn")).click();
+        // wait until checkout button is shown in cart then click on it
+        homePage.waitForCheckoutButton();
+        CheckoutPage checkoutPage = homePage.clickOnCheckoutButton();
 
         // wait until shipping form is shown
-        waitForElement(By.id("firstNameInput"), 15);
+        checkoutPage.waitForForm();
+
+        return checkoutPage;
     }
 
-    private void fillShippingFormAndSubmit(String firstName, String lastName, String address, String state, String postalCode) {
-        // write first name (empty value = leave the field empty)
-        if (!firstName.isEmpty()) driver.findElement(By.id("firstNameInput")).sendKeys(firstName);
+    private ConfirmationPage placeValidOrder() throws InterruptedException {
+        CheckoutPage checkoutPage = goToShippingForm();
 
-        // write last name
-        if (!lastName.isEmpty()) driver.findElement(By.id("lastNameInput")).sendKeys(lastName);
-
-        // write address
-        if (!address.isEmpty()) driver.findElement(By.id("addressLine1Input")).sendKeys(address);
-
-        // write state
-        if (!state.isEmpty()) driver.findElement(By.id("provinceInput")).sendKeys(state);
-
-        // write postal code
-        if (!postalCode.isEmpty()) driver.findElement(By.id("postCodeInput")).sendKeys(postalCode);
-
-        // click on submit
-        driver.findElement(By.id("checkout-shipping-continue")).click();
-    }
-
-    private void placeValidOrder() throws InterruptedException {
-        goToShippingForm();
-        fillShippingFormAndSubmit("Gana", "Emad", "12 Nasr City Street", "Cairo", "11765");
+        // fill valid data then submit
+        checkoutPage.fillShippingForm("Gana", "Emad", "12 Nasr City Street", "Cairo", "11765");
+        ConfirmationPage confirmationPage = checkoutPage.clickOnSubmitButton();
 
         // wait until confirmation message is shown
-        waitForElement(By.id("confirmation-message"), 15);
+        confirmationPage.waitForConfirmation();
+
+        return confirmationPage;
+    }
+
+    private int getOrdersCount(HomePage homePage) throws InterruptedException {
+        // click on orders
+        homePage.clickOnOrdersButton();
+
+        // wait until orders are shown
+        OrdersPage ordersPage = new OrdersPage(driver);
+        ordersPage.waitForOrders();
+
+        // get number of orders in orders page
+        return ordersPage.getOrdersCount();
     }
 
     @Test
     public void tcChk001_emptyCartCannotCheckout() throws InterruptedException {
         // login with demouser
-        login("demouser");
+        HomePage homePage = login("demouser");
 
         // check if cart is empty
-        Assert.assertTrue(getCartQuantity() == 0, "Cart is not empty");
+        Assert.assertTrue(homePage.getCartQuantity() == 0, "Cart is not empty");
 
-        // click on cart icon
-        driver.findElement(By.cssSelector(".bag")).click();
+        // open the cart
+        homePage.clickOnCartFlyoutButton();
 
         waitOpenNewPage();
 
         // click on checkout button if it is shown
-        List<WebElement> checkoutButtons = driver.findElements(By.cssSelector(".buy-btn"));
-        if (!checkoutButtons.isEmpty() && checkoutButtons.get(0).isDisplayed()) {
-            checkoutButtons.get(0).click();
+        if (homePage.isCheckoutButtonDisplayed()) {
+            homePage.clickOnCheckoutButton();
         }
 
         waitOpenNewPage();
@@ -175,75 +119,73 @@ public class Checkout extends DriverManager {
 
     @Test
     public void tcChk002_checkoutOpensShippingForm() throws InterruptedException {
-        goToShippingForm();
+        CheckoutPage checkoutPage = goToShippingForm();
 
         // check if current page is checkout page
         Assert.assertTrue(driver.getCurrentUrl().contains("checkout"), "Not checkout page");
 
-        // check if all fields and submit button are shown
-        Assert.assertTrue(driver.findElement(By.id("firstNameInput")).isDisplayed(), "First name field not shown");
-        Assert.assertTrue(driver.findElement(By.id("lastNameInput")).isDisplayed(), "Last name field not shown");
-        Assert.assertTrue(driver.findElement(By.id("addressLine1Input")).isDisplayed(), "Address field not shown");
-        Assert.assertTrue(driver.findElement(By.id("provinceInput")).isDisplayed(), "State field not shown");
-        Assert.assertTrue(driver.findElement(By.id("postCodeInput")).isDisplayed(), "Postal code field not shown");
-        Assert.assertTrue(driver.findElement(By.id("checkout-shipping-continue")).isDisplayed(), "Submit button not shown");
+        // check if the 5 fields are shown and empty
+        List<WebElement> fields = checkoutPage.getFields();
+        Assert.assertEquals(fields.size(), 5, "Shipping fields are not 5");
+        for (WebElement field : fields) {
+            Assert.assertTrue(field.isDisplayed(), "A field is not shown");
+            Assert.assertEquals(field.getAttribute("value"), "", "A field is not empty");
+        }
 
-        // check if all fields are empty
-        Assert.assertEquals(driver.findElement(By.id("firstNameInput")).getAttribute("value"), "", "First name is not empty");
-        Assert.assertEquals(driver.findElement(By.id("lastNameInput")).getAttribute("value"), "", "Last name is not empty");
-        Assert.assertEquals(driver.findElement(By.id("addressLine1Input")).getAttribute("value"), "", "Address is not empty");
-        Assert.assertEquals(driver.findElement(By.id("provinceInput")).getAttribute("value"), "", "State is not empty");
-        Assert.assertEquals(driver.findElement(By.id("postCodeInput")).getAttribute("value"), "", "Postal code is not empty");
+        // check if submit button is shown
+        Assert.assertTrue(checkoutPage.isSubmitButtonDisplayed(), "Submit button not shown");
     }
 
     @Test
     public void tcChk003_submitWithAllFieldsEmpty() throws InterruptedException {
-        goToShippingForm();
+        CheckoutPage checkoutPage = goToShippingForm();
 
         // submit with all fields empty
-        fillShippingFormAndSubmit("", "", "", "", "");
+        checkoutPage.fillShippingForm("", "", "", "", "");
+        ConfirmationPage confirmationPage = checkoutPage.clickOnSubmitButton();
 
         waitOpenNewPage();
         waitOpenNewPage();
 
         // check if user still in checkout page and order not placed
         Assert.assertTrue(driver.getCurrentUrl().contains("checkout"), "User left checkout page");
-        Assert.assertFalse(isExistConfirmation(), "Order placed with empty fields");
+        Assert.assertFalse(confirmationPage.isConfirmationMessageExist(), "Order placed with empty fields");
     }
 
     @Test
     public void tcChk004_submitWithMissingPostalCode() throws InterruptedException {
-        goToShippingForm();
+        CheckoutPage checkoutPage = goToShippingForm();
 
         // submit without postal code
-        fillShippingFormAndSubmit("Gana", "Emad", "12 Nasr City Street", "Cairo", "");
+        checkoutPage.fillShippingForm("Gana", "Emad", "12 Nasr City Street", "Cairo", "");
+        ConfirmationPage confirmationPage = checkoutPage.clickOnSubmitButton();
 
         waitOpenNewPage();
         waitOpenNewPage();
 
         // check if user still in checkout page and order not placed
         Assert.assertTrue(driver.getCurrentUrl().contains("checkout"), "User left checkout page");
-        Assert.assertFalse(isExistConfirmation(), "Order placed without postal code");
+        Assert.assertFalse(confirmationPage.isConfirmationMessageExist(), "Order placed without postal code");
     }
 
     @Test
     public void tcChk005_submitValidDataShowsConfirmation() throws InterruptedException {
-        placeValidOrder();
+        ConfirmationPage confirmationPage = placeValidOrder();
 
         // check if current page is confirmation page
         Assert.assertTrue(driver.getCurrentUrl().contains("confirmation"), "Not confirmation page");
 
         // check if confirmation message and continue shopping button are shown
-        Assert.assertTrue(isExistConfirmation(), "Confirmation message not shown");
-        Assert.assertTrue(getContinueShoppingButton() != null, "Continue shopping button not shown");
+        Assert.assertTrue(confirmationPage.isConfirmationMessageExist(), "Confirmation message not shown");
+        Assert.assertTrue(confirmationPage.isContinueShoppingButtonExist(), "Continue shopping button not shown");
     }
 
     @Test
     public void tcChk006_verifySuccessMessage() throws InterruptedException {
-        placeValidOrder();
+        ConfirmationPage confirmationPage = placeValidOrder();
 
         // get message
-        String message = driver.findElement(By.id("confirmation-message")).getText();
+        String message = confirmationPage.getConfirmationMessage();
         String successMessage = "Your Order has been successfully placed";
 
         // check if message shown and correct
@@ -252,49 +194,48 @@ public class Checkout extends DriverManager {
 
     @Test
     public void tcChk007_verifyCartClearedAfterOrder() throws InterruptedException {
-        placeValidOrder();
+        ConfirmationPage confirmationPage = placeValidOrder();
 
         // click on continue shopping
-        getContinueShoppingButton().click();
+        HomePage homePage = confirmationPage.clickOnContinueShoppingButton();
 
         // wait until catalog is shown
-        waitForElement(By.cssSelector(".shelf-item"), 15);
+        homePage.waitForProducts();
         waitOpenNewPage();
 
         // check if cart quantity is cleared
-        Assert.assertTrue(getCartQuantity() == 0, "Cart not cleared after order");
+        Assert.assertTrue(homePage.getCartQuantity() == 0, "Cart not cleared after order");
     }
 
     @Test
     public void tcChk008_continueShoppingRedirectsToCatalog() throws InterruptedException {
-        placeValidOrder();
+        ConfirmationPage confirmationPage = placeValidOrder();
 
         // click on continue shopping
-        getContinueShoppingButton().click();
+        HomePage homePage = confirmationPage.clickOnContinueShoppingButton();
 
         // wait until catalog is shown
-        waitForElement(By.cssSelector(".shelf-item"), 15);
+        homePage.waitForProducts();
         waitOpenNewPage();
 
         // check if user left confirmation page
         Assert.assertFalse(driver.getCurrentUrl().contains("confirmation"), "Still in confirmation page");
 
         // check if all products are shown
-        String message = driver.findElement(By.cssSelector(".products-found")).getText();
-        Assert.assertTrue(message.contains("25 Product(s) found"), "Full catalog not shown");
-        Assert.assertEquals(driver.findElements(By.cssSelector(".shelf-item")).size(), 25, "Products count not 25");
+        Assert.assertTrue(homePage.getProductsFoundText().contains("25 Product(s) found"), "Full catalog not shown");
+        Assert.assertEquals(homePage.getProductsCount(), 25, "Products count not 25");
 
         // check if user still logged in
-        Assert.assertTrue(driver.findElement(By.cssSelector(".username")).getText().contains("demouser"), "User not logged in");
+        Assert.assertTrue(homePage.getUserName().contains("demouser"), "User not logged in");
     }
 
     @Test
     public void tcChk009_ordersPageWithExistingOrders() throws InterruptedException {
         // login with existing_orders_user
-        login("existing_orders_user");
+        HomePage homePage = login("existing_orders_user");
 
         // open orders page and get orders count
-        int ordersCount = getOrdersCount();
+        int ordersCount = getOrdersCount(homePage);
 
         // check if current page is orders page
         Assert.assertTrue(driver.getCurrentUrl().contains("orders"), "Not orders page");
@@ -305,49 +246,52 @@ public class Checkout extends DriverManager {
 
     @Test
     public void tcChk010_submitWithMissingFirstName() throws InterruptedException {
-        goToShippingForm();
+        CheckoutPage checkoutPage = goToShippingForm();
 
         // submit without first name
-        fillShippingFormAndSubmit("", "Emad", "12 Nasr City Street", "Cairo", "11765");
+        checkoutPage.fillShippingForm("", "Emad", "12 Nasr City Street", "Cairo", "11765");
+        ConfirmationPage confirmationPage = checkoutPage.clickOnSubmitButton();
 
         waitOpenNewPage();
         waitOpenNewPage();
 
         // check if user still in checkout page and order not placed
         Assert.assertTrue(driver.getCurrentUrl().contains("checkout"), "User left checkout page");
-        Assert.assertFalse(isExistConfirmation(), "Order placed without first name");
+        Assert.assertFalse(confirmationPage.isConfirmationMessageExist(), "Order placed without first name");
     }
 
     @Test
     public void tcChk011_submitWithMissingAddress() throws InterruptedException {
-        goToShippingForm();
+        CheckoutPage checkoutPage = goToShippingForm();
 
         // submit without address
-        fillShippingFormAndSubmit("Gana", "Emad", "", "Cairo", "11765");
+        checkoutPage.fillShippingForm("Gana", "Emad", "", "Cairo", "11765");
+        ConfirmationPage confirmationPage = checkoutPage.clickOnSubmitButton();
 
         waitOpenNewPage();
         waitOpenNewPage();
 
         // check if user still in checkout page and order not placed
         Assert.assertTrue(driver.getCurrentUrl().contains("checkout"), "User left checkout page");
-        Assert.assertFalse(isExistConfirmation(), "Order placed without address");
+        Assert.assertFalse(confirmationPage.isConfirmationMessageExist(), "Order placed without address");
     }
 
     @Test
     public void tcChk012_submitWithMinimumOneCharacterValues() throws InterruptedException {
-        goToShippingForm();
+        CheckoutPage checkoutPage = goToShippingForm();
 
         // submit with one character in each field
-        fillShippingFormAndSubmit("G", "E", "A", "C", "1");
+        checkoutPage.fillShippingForm("G", "E", "A", "C", "1");
+        ConfirmationPage confirmationPage = checkoutPage.clickOnSubmitButton();
 
         // wait until confirmation message is shown
-        waitForElement(By.id("confirmation-message"), 15);
+        confirmationPage.waitForConfirmation();
 
         // check if order placed
-        Assert.assertTrue(isExistConfirmation(), "Order not placed with one character values");
+        Assert.assertTrue(confirmationPage.isConfirmationMessageExist(), "Order not placed with one character values");
 
         // get message
-        String message = driver.findElement(By.id("confirmation-message")).getText();
+        String message = confirmationPage.getConfirmationMessage();
         String successMessage = "Your Order has been successfully placed";
 
         // check if message correct
@@ -357,23 +301,21 @@ public class Checkout extends DriverManager {
     @Test
     public void tcChk013_orderHistoryUpdatedAfterNewOrder() throws InterruptedException {
         // login with demouser
-        login("demouser");
+        HomePage homePage = login("demouser");
 
         // get orders count before new order
-        int ordersBefore = getOrdersCount();
+        int ordersBefore = getOrdersCount(homePage);
 
         // open home page again and place new order
         driver.get(homePageURL);
-        placeValidOrder();
+        ConfirmationPage confirmationPage = placeValidOrder();
 
-        // click on continue shopping
-        getContinueShoppingButton().click();
-
-        // wait until catalog is shown
-        waitForElement(By.cssSelector(".shelf-item"), 15);
+        // click on continue shopping and wait until catalog is shown
+        homePage = confirmationPage.clickOnContinueShoppingButton();
+        homePage.waitForProducts();
 
         // get orders count after new order
-        int ordersAfter = getOrdersCount();
+        int ordersAfter = getOrdersCount(homePage);
 
         // check if orders increased by one
         Assert.assertTrue(ordersAfter == ordersBefore + 1, "Order history not updated");
@@ -381,20 +323,20 @@ public class Checkout extends DriverManager {
 
     @Test
     public void tcChk014_downloadOrderReceiptLink() throws InterruptedException {
-        placeValidOrder();
+        ConfirmationPage confirmationPage = placeValidOrder();
 
         // wait until download receipt link is shown
-        waitForElement(By.id("downloadpdf"), 15);
+        confirmationPage.waitForDownloadReceiptLink();
 
         // check if download receipt link is shown
-        Assert.assertTrue(driver.findElement(By.id("downloadpdf")).isDisplayed(), "Download receipt link not shown");
+        Assert.assertTrue(confirmationPage.isDownloadReceiptLinkDisplayed(), "Download receipt link not shown");
 
         // click on download receipt link
-        driver.findElement(By.id("downloadpdf")).click();
+        confirmationPage.clickOnDownloadReceiptLink();
 
         waitOpenNewPage();
 
         // check if confirmation still shown
-        Assert.assertTrue(isExistConfirmation(), "Confirmation disappeared after download");
+        Assert.assertTrue(confirmationPage.isConfirmationMessageExist(), "Confirmation disappeared after download");
     }
 }

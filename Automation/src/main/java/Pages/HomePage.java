@@ -25,6 +25,10 @@ public class HomePage {
     private By samsungVendor    = By.cssSelector("input[value='Samsung']");
     private By googleVendor     = By.cssSelector("input[value='Google']");
     private By onePlusVendor    = By.cssSelector("input[value='OnePlus']");
+    private By userNameText     = By.cssSelector(".username");
+    private By productsFound    = By.cssSelector(".products-found");
+    private By productCard      = By.cssSelector(".shelf-item");
+    private By checkoutButton   = By.cssSelector(".buy-btn");
 
     private void addToCartButton(int id) {
         String select = "[id='" + id + "'] .shelf-item__buy-btn";
@@ -94,4 +98,50 @@ public class HomePage {
     public void clickOnOnePlusVendor() {
         driver.findElement(onePlusVendor).click();
     }
+    // waits
+    public void waitForSigninButton() throws InterruptedException {
+        WaitHelper.waitForElement(driver, signinButton, 15);
+    }
+
+    public void waitForUserName() throws InterruptedException {
+        WaitHelper.waitForElement(driver, userNameText, 15);
+    }
+
+    public void waitForProducts() throws InterruptedException {
+        WaitHelper.waitForElement(driver, productCard, 15);
+    }
+
+    public void waitForCheckoutButton() throws InterruptedException {
+        WaitHelper.waitForElement(driver, checkoutButton, 15);
+    }
+
+    // checkout actions
+    public CheckoutPage clickOnCheckoutButton() {
+        driver.findElement(checkoutButton).click();
+        return new CheckoutPage(driver);
+    }
+
+    // checkout getters
+    public String getSigninButtonText() {
+        return driver.findElement(signinButton).getText();
+    }
+
+    public String getUserName() {
+        return driver.findElement(userNameText).getText();
+    }
+
+    public String getProductsFoundText() {
+        return driver.findElement(productsFound).getText();
+    }
+
+    public int getProductsCount() {
+        return driver.findElements(productCard).size();
+    }
+
+    public boolean isCheckoutButtonDisplayed() {
+        List<WebElement> buttons = driver.findElements(checkoutButton);
+        return ! buttons.isEmpty() && buttons.get(0).isDisplayed();
+    }
+
+
 }
