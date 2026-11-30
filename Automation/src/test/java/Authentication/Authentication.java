@@ -1,5 +1,6 @@
 package Authentication;
 
+import Pages.LoginPage;
 import base.DriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -14,7 +15,7 @@ import java.util.List;
 
 public class Authentication extends DriverManager {
     private List<String> getProductsImgSrc() {
-        List<WebElement> images = driver.findElements(By.cssSelector(".shelf-item__thumb img"));
+        List<WebElement> images = homePage.getThumbs();
         List<String> imgSrc = new ArrayList<>();
 
         for (WebElement img : images) {
@@ -38,14 +39,10 @@ public class Authentication extends DriverManager {
 
     private boolean isExistWishList() {
         // get products have clicked fav icon
-        List<WebElement> favProducts = driver.findElements(By.cssSelector(".Button.clicked"));
+        List<WebElement> favProducts = homePage.getFavourites();
 
         // check if already exist favorite products
         return ! favProducts.isEmpty();
-    }
-
-    private int getCartQuantity() {
-        return Integer.parseInt(driver.findElement(By.cssSelector(".float-cart span .bag__quantity")).getText());
     }
 
     private void waitOpenNewPage() throws InterruptedException {
@@ -57,20 +54,18 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         // click on sign in button
-        driver.findElement(By.id("signin")).click();
+        LoginPage loginPage = homePage.clickOnSigninButton();
 
         waitOpenNewPage();
 
         // write demouser in username field
-        driver.findElement(By.id("username")).click();
-        driver.findElement(By.cssSelector("#username input")).sendKeys("demouser", Keys.ENTER);
+        loginPage.setUserNameInput("demouser");
 
         // write testingisfun99 in password field
-        driver.findElement(By.id("password")).click();
-        driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
+        loginPage.setPasswordInput("testingisfun99");
 
         // click on login
-        driver.findElement(By.id("login-btn")).click();
+        loginPage.clickOnLoginButton();
 
         waitOpenNewPage();
 
@@ -82,20 +77,18 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         // click on sign in button
-        driver.findElement(By.id("signin")).click();
+        LoginPage loginPage = homePage.clickOnSigninButton();
 
         waitOpenNewPage();
 
         // write image_not_loading_user in username field
-        driver.findElement(By.id("username")).click();
-        driver.findElement(By.cssSelector("#username input")).sendKeys("image_not_loading_user", Keys.ENTER);
+        loginPage.setUserNameInput("image_not_loading_user");
 
         // write testingisfun99 in password field
-        driver.findElement(By.id("password")).click();
-        driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
+        loginPage.setPasswordInput("testingisfun99");
 
         // click on login
-        driver.findElement(By.id("login-btn")).click();
+        loginPage.clickOnLoginButton();
 
         waitOpenNewPage();
 
@@ -107,25 +100,23 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         // click on sign in button
-        driver.findElement(By.id("signin")).click();
+        LoginPage loginPage = homePage.clickOnSigninButton();
 
         waitOpenNewPage();
 
         // write existing_orders_user in username field
-        driver.findElement(By.id("username")).click();
-        driver.findElement(By.cssSelector("#username input")).sendKeys("existing_orders_user", Keys.ENTER);
+        loginPage.setUserNameInput("existing_orders_user");
 
         // write testingisfun99 in password field
-        driver.findElement(By.id("password")).click();
-        driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
+        loginPage.setPasswordInput("testingisfun99");
 
         // click on login
-        driver.findElement(By.id("login-btn")).click();
+        loginPage.clickOnLoginButton();
 
         waitOpenNewPage();
 
         // check if cart quantity > 0
-        Assert.assertTrue(getCartQuantity() > 0, "Cart not have existing orders");
+        Assert.assertTrue(homePage.getCartQuantity() > 0, "Cart not have existing orders");
     }
 
     @Test
@@ -133,20 +124,18 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         // click on sign in button
-        driver.findElement(By.id("signin")).click();
+        LoginPage loginPage = homePage.clickOnSigninButton();
 
         waitOpenNewPage();
 
         // write fav_user in username field
-        driver.findElement(By.id("username")).click();
-        driver.findElement(By.cssSelector("#username input")).sendKeys("fav_user", Keys.ENTER);
+        loginPage.setUserNameInput("fav_user");
 
         // write testingisfun99 in password field
-        driver.findElement(By.id("password")).click();
-        driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
+        loginPage.setPasswordInput("testingisfun99");
 
         // click on login
-        driver.findElement(By.id("login-btn")).click();
+        loginPage.clickOnLoginButton();
 
         waitOpenNewPage();
 
@@ -159,23 +148,21 @@ public class Authentication extends DriverManager {
     waitOpenNewPage();
 
         // click on sign in button
-        driver.findElement(By.id("signin")).click();
+        LoginPage loginPage = homePage.clickOnSigninButton();
 
         waitOpenNewPage();
 
         // write locked_user in username field
-        driver.findElement(By.id("username")).click();
-        driver.findElement(By.cssSelector("#username input")).sendKeys("locked_user", Keys.ENTER);
+        loginPage.setUserNameInput("locked_user");
 
         // write testingisfun99 in password field
-        driver.findElement(By.id("password")).click();
-        driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
+        loginPage.setPasswordInput("testingisfun99");
 
         // click on login
-        driver.findElement(By.id("login-btn")).click();
+        loginPage.clickOnLoginButton();
 
         // get message
-        String message = driver.findElement(By.className("api-error")).getText();
+        String message = loginPage.getApiMessage();
         String apiError = "Your account has been locked.";
 
         // check if message shown and correct
@@ -187,19 +174,18 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         // click on sign in button
-        driver.findElement(By.id("signin")).click();
+        LoginPage loginPage = homePage.clickOnSigninButton();
 
         waitOpenNewPage();
 
         // write testingisfun99 in password field
-        driver.findElement(By.id("password")).click();
-        driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
+        loginPage.setPasswordInput("testingisfun99");
 
         // click on login
-        driver.findElement(By.id("login-btn")).click();
+        loginPage.clickOnLoginButton();
 
         // get message
-        String message = driver.findElement(By.className("api-error")).getText();
+        String message = loginPage.getApiMessage();
         String apiError = "Invalid Username";
 
         // check if message shown and correct
@@ -211,23 +197,21 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         // click on sign in button
-        driver.findElement(By.id("signin")).click();
+        LoginPage loginPage = homePage.clickOnSigninButton();
 
         waitOpenNewPage();
 
         // write this_invalid in username field
-        driver.findElement(By.id("username")).click();
-        driver.findElement(By.cssSelector("#username input")).sendKeys("this_invalid", Keys.ENTER);
+        loginPage.setUserNameInput("this_invalid");
 
         // write testingisfun99 in password field
-        driver.findElement(By.id("password")).click();
-        driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
+        loginPage.setPasswordInput("testingisfun99");
 
         // click on login
-        driver.findElement(By.id("login-btn")).click();
+        loginPage.clickOnLoginButton();
 
         // get message
-        String message = driver.findElement(By.className("api-error")).getText();
+        String message = loginPage.getApiMessage();
         String apiError = "Invalid Username";
 
         // check if message shown and correct
@@ -239,23 +223,21 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         // click on sign in button
-        driver.findElement(By.id("signin")).click();
+        LoginPage loginPage = homePage.clickOnSigninButton();
 
         waitOpenNewPage();
 
-        // write fav user in username field
-        driver.findElement(By.id("username")).click();
-        driver.findElement(By.cssSelector("#username input")).sendKeys("fav user", Keys.ENTER);
+        // write existing_orders_user in username field
+        loginPage.setUserNameInput("fav user");
 
         // write testingisfun99 in password field
-        driver.findElement(By.id("password")).click();
-        driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
+        loginPage.setPasswordInput("testingisfun99");
 
         // click on login
-        driver.findElement(By.id("login-btn")).click();
+        loginPage.clickOnLoginButton();
 
         // get message
-        String message = driver.findElement(By.className("api-error")).getText();
+        String message = loginPage.getApiMessage();
         String apiError = "Invalid Username";
 
         // check if message shown and correct
@@ -267,23 +249,21 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         // click on sign in button
-        driver.findElement(By.id("signin")).click();
+        LoginPage loginPage = homePage.clickOnSigninButton();
 
         waitOpenNewPage();
 
-        // write demouser in username field
-        driver.findElement(By.id("username")).click();
-        driver.findElement(By.cssSelector("#username input")).sendKeys("demouser", Keys.ENTER);
+        // write existing_orders_user in username field
+        loginPage.setUserNameInput("demouser");
 
-        // write testingisfun00 in password field
-        driver.findElement(By.id("password")).click();
-        driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun00", Keys.ENTER);
+        // write testingisfun99 in password field
+        loginPage.setPasswordInput("testingisfun00");
 
-        // click on login
-        driver.findElement(By.id("login-btn")).click();
+        // click on login button
+        loginPage.clickOnLoginButton();
 
         // get message
-        String message = driver.findElement(By.className("api-error")).getText();
+        String message = loginPage.getApiMessage();
         String apiError = "Invalid Password";
 
         // check if message shown and correct
@@ -294,30 +274,27 @@ public class Authentication extends DriverManager {
     public void tcAuth012_successfulLoginWithImagesTwoTimes() throws InterruptedException {
         waitOpenNewPage();
 
-        for(int i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             // click on sign in button
-            driver.findElement(By.id("signin")).click();
+            LoginPage loginPage = homePage.clickOnSigninButton();
 
             waitOpenNewPage();
 
             // write demouser in username field
-            driver.findElement(By.id("username")).click();
-            driver.findElement(By.cssSelector("#username input")).sendKeys("demouser", Keys.ENTER);
+            loginPage.setUserNameInput("demouser");
 
             // write testingisfun99 in password field
-            driver.findElement(By.id("password")).click();
-            driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
-
+            loginPage.setPasswordInput("testingisfun99");
 
             // click on login
-            driver.findElement(By.id("login-btn")).click();
+            loginPage.clickOnLoginButton();
 
             waitOpenNewPage();
 
             Assert.assertTrue(isExistImages(), "Image src is empty!");
 
             // click on log out button
-            driver.findElement(By.id("signin")).click();
+            homePage.clickOnSigninButton();
         }
     }
 
@@ -326,29 +303,27 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         String[] userNames = {"demouser", "fav_user"};
-        for(int i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             // click on sign in
-            driver.findElement(By.id("signin")).click();
+            LoginPage loginPage = homePage.clickOnSigninButton();
 
             waitOpenNewPage();
 
             // write sequence username in username field
-            driver.findElement(By.id("username")).click();
-            driver.findElement(By.cssSelector("#username input")).sendKeys(userNames[i], Keys.ENTER);
+            loginPage.setUserNameInput(userNames[i]);
 
             // write testingisfun99 in password field
-            driver.findElement(By.id("password")).click();
-            driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
+            loginPage.setPasswordInput("testingisfun99");
 
             // click on login
-            driver.findElement(By.id("login-btn")).click();
+            loginPage.clickOnLoginButton();
 
             waitOpenNewPage();
 
             Assert.assertTrue(isExistImages(), "Image src is empty!");
 
             // click on log out button
-            driver.findElement(By.id("signin")).click();
+            homePage.clickOnSigninButton();
         }
         Assert.assertTrue(isExistWishList(), "Not exist fav products");
     }
@@ -358,19 +333,18 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         // click on sign in button
-        driver.findElement(By.id("signin")).click();
+        LoginPage loginPage = homePage.clickOnSigninButton();
 
         waitOpenNewPage();
 
         // write demouser in username field
-        driver.findElement(By.id("username")).click();
-        driver.findElement(By.cssSelector("#username input")).sendKeys("demouser", Keys.ENTER);
+        loginPage.setUserNameInput("demouser");
 
         // click on login
-        driver.findElement(By.id("login-btn")).click();
+        loginPage.clickOnLoginButton();
 
         // get message
-        String message = driver.findElement(By.className("api-error")).getText();
+        String message = loginPage.getApiMessage();
         String apiError = "Invalid Password";
 
         // check if message shown and correct
@@ -387,34 +361,32 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         // click on sign in button
-        driver.findElement(By.id("signin")).click();
+        LoginPage loginPage = homePage.clickOnSigninButton();
 
         waitOpenNewPage();
 
         // write demouser in username field
-        driver.findElement(By.id("username")).click();
-        driver.findElement(By.cssSelector("#username input")).sendKeys("demouser", Keys.ENTER);
+        loginPage.setUserNameInput("demouser");
 
         // write testingisfun99 in password field
-        driver.findElement(By.id("password")).click();
-        driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
+        loginPage.setPasswordInput("testingisfun99");
 
         // click on login
-        driver.findElement(By.id("login-btn")).click();
+        loginPage.clickOnLoginButton();
 
         waitOpenNewPage();
 
         // add product (id = 1) in cart
-        driver.findElement(By.cssSelector(".shelf-item__buy-btn")).click();
+        homePage.addToCartByNumberOfProducts(1);
 
         // check if cart quantity > 0
-        Assert.assertTrue(getCartQuantity() > 0, "Cart not have existing orders");
+        Assert.assertTrue(homePage.getCartQuantity() > 0, "Cart not have existing orders");
 
         // click on logout button
-        driver.findElement(By.id("signin")).click();
+        homePage.clickOnSigninButton();
 
         // check if cart quantity is cleared
-        Assert.assertTrue(getCartQuantity() == 0, "Cart not Cleared When Logout");
+        Assert.assertTrue(homePage.getCartQuantity() == 0, "Cart not Cleared When Logout");
     }
 
     @Test
@@ -422,10 +394,9 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         // click on orders
-        driver.findElement(By.id("orders")).click();
+        homePage.clickOnOrdersButton();
 
         waitOpenNewPage();
-
 
         String redirectionURL = "/signin";
         String currentURL = driver.getCurrentUrl();
@@ -439,37 +410,35 @@ public class Authentication extends DriverManager {
         waitOpenNewPage();
 
         Integer beforeReSignin = -1, afterReSignin = -1;
-        for(int i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             // click on sign in button
-            driver.findElement(By.id("signin")).click();
+            LoginPage loginPage = homePage.clickOnSigninButton();
 
             waitOpenNewPage();
 
             // write demouser in username field
-            driver.findElement(By.id("username")).click();
-            driver.findElement(By.cssSelector("#username input")).sendKeys("demouser", Keys.ENTER);
+            loginPage.setUserNameInput("demouser");
 
             // write testingisfun99 in password field
-            driver.findElement(By.id("password")).click();
-            driver.findElement(By.cssSelector("#password input")).sendKeys("testingisfun99", Keys.ENTER);
+            loginPage.setPasswordInput("testingisfun99");
 
             // click on login
-            driver.findElement(By.id("login-btn")).click();
+            loginPage.clickOnLoginButton();
 
             waitOpenNewPage();
 
             // add product (id = 1) in cart
-            if (i == 0) driver.findElement(By.cssSelector(".shelf-item__buy-btn")).click();
+            if (i == 0) homePage.addToCartByNumberOfProducts(1);
 
             // set variables
             if (i == 1) {
-                afterReSignin = getCartQuantity();
+                afterReSignin = homePage.getCartQuantity();
             } else {
-                beforeReSignin = getCartQuantity();
+                beforeReSignin = homePage.getCartQuantity();
             }
 
             // click on log out button
-            driver.findElement(By.id("signin")).click();
+            homePage.clickOnSigninButton();
         }
         Assert.assertTrue(afterReSignin == beforeReSignin, "Cart cleared when re Sign in");
     }

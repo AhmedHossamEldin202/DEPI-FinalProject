@@ -1,5 +1,6 @@
 package base;
 
+import Pages.HomePage;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.AfterClass;
@@ -9,11 +10,13 @@ import org.testng.annotations.BeforeMethod;
 public class DriverManager {
 
     protected WebDriver driver;
+    protected HomePage homePage;
     protected String homePageURL = "https://bstackdemo.com/";
 
     @BeforeClass
     protected void initDriver() {
         driver = new FirefoxDriver();
+        homePage = new HomePage(driver);
         driver.manage().window().maximize();
     }
 
