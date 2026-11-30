@@ -21,6 +21,10 @@ public class HomePage {
     private By imageThumb       = By.cssSelector(".shelf-item__thumb img");
     private By favIcon          = By.cssSelector(".Button.clicked");
     private By cartQuantity     = By.cssSelector(".float-cart span .bag__quantity");
+    private By appleVendor      = By.cssSelector("input[value='Apple']");
+    private By samsungVendor    = By.cssSelector("input[value='Samsung']");
+    private By googleVendor     = By.cssSelector("input[value='Google']");
+    private By onePlusVendor    = By.cssSelector("input[value='OnePlus']");
 
     private void addToCartButton(int id) {
         String select = "[id='" + id + "'] .shelf-item__buy-btn";
@@ -73,5 +77,21 @@ public class HomePage {
 
     public int getCartQuantity() {
         return Integer.parseInt(driver.findElement(cartQuantity).getText());
+    }
+
+    public void clickOnAppleVendor() {
+        driver.findElement(appleVendor).click();
+    }
+
+    public void clickOnSamsungVendor() {
+        driver.findElement(samsungVendor).click();
+    }
+
+    public void clickOnGoogleVendor() {
+        driver.findElement(googleVendor).click();
+    }
+
+    public void clickOnOnePlusVendor() {
+        driver.findElement(onePlusVendor).click();
     }
 }
