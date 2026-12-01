@@ -1,10 +1,6 @@
 package Checkout;
 
-import Pages.CheckoutPage;
-import Pages.ConfirmationPage;
-import Pages.HomePage;
-import Pages.LoginPage;
-import Pages.OrdersPage;
+import Pages.*;
 import base.DriverManager;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
@@ -55,11 +51,11 @@ public class Checkout extends DriverManager {
         homePage.waitForProducts();
 
         // add product (id = 1) in cart
-        homePage.addToCartByNumberOfProducts(1);
+        CartDrawer cart = homePage.addToCartByNumberOfProducts(1);
 
         // wait until checkout button is shown in cart then click on it
-        homePage.waitForCheckoutButton();
-        CheckoutPage checkoutPage = homePage.clickOnCheckoutButton();
+//        homePage.waitForCheckoutButton();
+        CheckoutPage checkoutPage = cart.clickOnCheckoutButton();
 
         // wait until shipping form is shown
         checkoutPage.waitForForm();
@@ -101,13 +97,13 @@ public class Checkout extends DriverManager {
         Assert.assertTrue(homePage.getCartQuantity() == 0, "Cart is not empty");
 
         // open the cart
-        homePage.clickOnCartFlyoutButton();
+        CartDrawer cart = homePage.clickOnCartFlyoutButton();
 
         waitOpenNewPage();
 
         // click on checkout button if it is shown
-        if (homePage.isCheckoutButtonDisplayed()) {
-            homePage.clickOnCheckoutButton();
+        if (cart.isCheckoutButtonDisplayed()) {
+            cart.clickOnCheckoutButton();
         }
 
         waitOpenNewPage();
