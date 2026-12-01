@@ -54,7 +54,6 @@ public class Checkout extends DriverManager {
         CartDrawer cart = homePage.addToCartByNumberOfProducts(1);
 
         // wait until checkout button is shown in cart then click on it
-//        homePage.waitForCheckoutButton();
         CheckoutPage checkoutPage = cart.clickOnCheckoutButton();
 
         // wait until shipping form is shown

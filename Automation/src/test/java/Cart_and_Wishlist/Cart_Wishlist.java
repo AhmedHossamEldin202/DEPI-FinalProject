@@ -20,7 +20,6 @@ public class Cart_Wishlist extends DriverManager {
     public void tcCart001_successAddToCartWithoutLogin() {
         // click on add to cart
         homePage.addToCartByNumberOfProducts(1);
-//        driver.findElement(By.cssSelector(".shelf-item__buy-btn")).click();
 
         // check
         Assert.assertTrue(homePage.getCartQuantity() > 0, "Cart not have existing orders");
@@ -30,8 +29,6 @@ public class Cart_Wishlist extends DriverManager {
     public void tcCart002_counterIncrement() {
         // click on add to cart
         homePage.addToCartByNumberOfProducts(2);
-//        driver.findElement(By.cssSelector("[id='1'] .shelf-item__buy-btn")).click();
-//        driver.findElement(By.cssSelector("[id='2'] .shelf-item__buy-btn")).click();
 
         // check
         Assert.assertTrue(homePage.getCartQuantity() == 2, "Cart not have existing orders");
@@ -42,8 +39,6 @@ public class Cart_Wishlist extends DriverManager {
         // click on add to cart
         homePage.addToCartById(1);
         homePage.addToCartById(1);
-//        driver.findElement(By.cssSelector("[id='1'] .shelf-item__buy-btn")).click();
-//        driver.findElement(By.cssSelector("[id='1'] .shelf-item__buy-btn")).click();
 
         // check
         Assert.assertTrue(homePage.getCartQuantity() == 2, "Cart not have existing orders");
@@ -147,7 +142,6 @@ public class Cart_Wishlist extends DriverManager {
     public void tcCart013_verifyRedirectToSignInWhenAddToFavWhitoutLogin() throws InterruptedException {
         // click on fav icon
         homePage.addToFavouritesByNumberOfProducts(1);
-//        driver.findElement(By.cssSelector(".MuiSvgIcon-root.Icon")).click();
 
         Thread.sleep(1000);
 
