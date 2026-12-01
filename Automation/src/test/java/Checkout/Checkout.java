@@ -14,38 +14,16 @@ public class Checkout extends DriverManager {
         Thread.sleep(1000);
     }
 
-    private HomePage login(String userName) throws InterruptedException {
-        HomePage homePage = new HomePage(driver);
-
-        // wait until home page is loaded
-        homePage.waitForSigninButton();
-
-        // click on log out button if user is already logged in
-        if (homePage.getSigninButtonText().toLowerCase().replace(" ", "").contains("logout")) {
-            homePage.clickOnSigninButton();
-            waitOpenNewPage();
-        }
-
-        // click on sign in button
-        LoginPage loginPage = homePage.clickOnSigninButton();
-
-        // wait until sign in form is shown
-        loginPage.waitForLoginForm();
-
-        // write username and password then click on login
-        loginPage.setUserNameInput(userName);
-        loginPage.setPasswordInput("testingisfun99");
-        loginPage.clickOnLoginButton();
-
-        // wait until user is logged in (username shown in header)
-        homePage.waitForUserName();
-
-        return homePage;
-    }
 
     private CheckoutPage goToShippingForm() throws InterruptedException {
         // login with demouser
-        HomePage homePage = login("demouser");
+        LoginPage login = homePage.clickOnSigninButton();
+        waitOpenNewPage();
+        login.setUserNameInput("demouser");
+        login.setPasswordInput("testingisfun99");
+        login.clickOnLoginButton();
+
+        waitOpenNewPage();
 
         // wait until products are shown
         homePage.waitForProducts();
@@ -90,7 +68,13 @@ public class Checkout extends DriverManager {
     @Test
     public void tcChk001_emptyCartCannotCheckout() throws InterruptedException {
         // login with demouser
-        HomePage homePage = login("demouser");
+        LoginPage login = homePage.clickOnSigninButton();
+        waitOpenNewPage();
+        login.setUserNameInput("demouser");
+        login.setPasswordInput("testingisfun99");
+        login.clickOnLoginButton();
+
+        waitOpenNewPage();
 
         // check if cart is empty
         Assert.assertTrue(homePage.getCartQuantity() == 0, "Cart is not empty");
@@ -227,7 +211,14 @@ public class Checkout extends DriverManager {
     @Test
     public void tcChk009_ordersPageWithExistingOrders() throws InterruptedException {
         // login with existing_orders_user
-        HomePage homePage = login("existing_orders_user");
+        // login
+        LoginPage login = homePage.clickOnSigninButton();
+        waitOpenNewPage();
+        login.setUserNameInput("existing_orders_user");
+        login.setPasswordInput("testingisfun99");
+        login.clickOnLoginButton();
+
+        waitOpenNewPage();
 
         // open orders page and get orders count
         int ordersCount = getOrdersCount(homePage);
@@ -296,7 +287,13 @@ public class Checkout extends DriverManager {
     @Test
     public void tcChk013_orderHistoryUpdatedAfterNewOrder() throws InterruptedException {
         // login with demouser
-        HomePage homePage = login("demouser");
+        LoginPage login = homePage.clickOnSigninButton();
+        waitOpenNewPage();
+        login.setUserNameInput("demouser");
+        login.setPasswordInput("testingisfun99");
+        login.clickOnLoginButton();
+
+        waitOpenNewPage();
 
         // get orders count before new order
         int ordersBefore = getOrdersCount(homePage);
