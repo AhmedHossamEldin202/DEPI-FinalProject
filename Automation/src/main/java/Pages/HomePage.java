@@ -21,16 +21,17 @@ public class HomePage {
     private By imageThumb       = By.cssSelector(".shelf-item__thumb img");
     private By favIcon          = By.cssSelector(".Button.clicked");
     private By cartQuantity     = By.cssSelector(".float-cart span .bag__quantity");
-    private By appleVendor      = By.cssSelector("input[value='Apple']");
-    private By samsungVendor    = By.cssSelector("input[value='Samsung']");
-    private By googleVendor     = By.cssSelector("input[value='Google']");
-    private By onePlusVendor    = By.cssSelector("input[value='OnePlus']");
+    private By appleVendor      = By.cssSelector("input[value='Apple'] + span.checkmark");
+    private By samsungVendor    = By.cssSelector("input[value='Samsung'] + span.checkmark");
+    private By googleVendor     = By.cssSelector("input[value='Google'] + span.checkmark");
+    private By onePlusVendor    = By.cssSelector("input[value='OnePlus'] + span.checkmark");
     private By userNameText     = By.cssSelector(".username");
     private By productsFound    = By.cssSelector(".products-found");
     private By productCard      = By.cssSelector(".shelf-item");
     private By openCartDrawer   = By.cssSelector(".bag.bag--float-cart-closed");
     private By closeCartDrawer  = By.cssSelector(".float-cart__close-btn");
     private By orderBy          =By.cssSelector(".sort select option");
+
     public void addToCartById(int id) {
         String select = "[id='" + id + "'] .shelf-item__buy-btn";
         driver.findElement(By.cssSelector(select)).click();
