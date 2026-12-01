@@ -28,25 +28,40 @@ public class HomePage {
     private By userNameText     = By.cssSelector(".username");
     private By productsFound    = By.cssSelector(".products-found");
     private By productCard      = By.cssSelector(".shelf-item");
-    private By checkoutButton   = By.cssSelector(".buy-btn");
+    private By openCartDrawer   = By.cssSelector(".bag.bag--float-cart-closed");
+    private By closeCartDrawer  = By.cssSelector(".float-cart__close-btn");
 
-    private void addToCartButton(int id) {
+    public void addToCartById(int id) {
         String select = "[id='" + id + "'] .shelf-item__buy-btn";
         driver.findElement(By.cssSelector(select)).click();
     }
-    private void addToFavourites(int id) {
+    public void addToFavouritesById(int id) {
         String select = "[id='" + id + "'] .shelf-stopper .MuiButtonBase-root.MuiIconButton-root.Button";
         driver.findElement(By.cssSelector(select)).click();
     }
 
     // actions
+    public CartDrawer openCartDrawer() {
+        driver.findElement(openCartDrawer).click();
+        return new CartDrawer(driver);
+    }
+
+    public void closeCartDrawer() {
+        driver.findElement(closeCartDrawer).click();
+    }
+
+    public int getNumberOfFavouritesProducts() {
+        return driver.findElements(favIcon).size();
+    }
+
     public LoginPage clickOnSigninButton() {
         driver.findElement(signinButton).click();
         return new LoginPage(driver);
     }
 
-    public void clickOnFavouritesButton() {
+    public FavouritesPage clickOnFavouritesButton() {
         driver.findElement(favouritesButton).click();
+        return new FavouritesPage(driver);
     }
 
     public void clickOnOrdersButton() {
@@ -57,18 +72,20 @@ public class HomePage {
         driver.findElement(offersButton).click();
     }
 
-    public void clickOnCartFlyoutButton() {
+    public CartDrawer clickOnCartFlyoutButton() {
         driver.findElement(cartFlyoutButton).click();
+        return new CartDrawer(driver);
     }
 
-    public void addToCartByNumberOfProducts(int numberOfProducts) {
+    public CartDrawer addToCartByNumberOfProducts(int numberOfProducts) {
         for (int i = 1; i <= numberOfProducts; ++i)
-            addToCartButton(i);
+            addToCartById(i);
+        return new CartDrawer(driver);
     }
 
     public void addToFavouritesByNumberOfProducts(int numberOfProducts) {
         for (int i = 1; i <= numberOfProducts; ++i)
-            addToFavourites(i);
+            addToFavouritesById(i);
     }
 
     public List<WebElement> getThumbs() {
@@ -111,15 +128,15 @@ public class HomePage {
         WaitHelper.waitForElement(driver, productCard, 15);
     }
 
-    public void waitForCheckoutButton() throws InterruptedException {
-        WaitHelper.waitForElement(driver, checkoutButton, 15);
-    }
+//    public void waitForCheckoutButton() throws InterruptedException {
+//        WaitHelper.waitForElement(driver, checkoutButton, 15);
+//    }
 
     // checkout actions
-    public CheckoutPage clickOnCheckoutButton() {
-        driver.findElement(checkoutButton).click();
-        return new CheckoutPage(driver);
-    }
+//    public CheckoutPage clickOnCheckoutButton() {
+//        driver.findElement(checkoutButton).click();
+//        return new CheckoutPage(driver);
+//    }
 
     // checkout getters
     public String getSigninButtonText() {
@@ -138,10 +155,10 @@ public class HomePage {
         return driver.findElements(productCard).size();
     }
 
-    public boolean isCheckoutButtonDisplayed() {
-        List<WebElement> buttons = driver.findElements(checkoutButton);
-        return ! buttons.isEmpty() && buttons.get(0).isDisplayed();
-    }
+//    public boolean isCheckoutButtonDisplayed() {
+//        List<WebElement> buttons = driver.findElements(checkoutButton);
+//        return ! buttons.isEmpty() && buttons.get(0).isDisplayed();
+//    }
 
 
 }
