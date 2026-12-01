@@ -68,7 +68,7 @@ public class ProductCatalog extends DriverManager {
     }
 
     private List<String> getNames() {
-        List<WebElement> names = driver.findElements(By.cssSelector(".shelf-item__title"));
+        List<WebElement> names = homePage.getProductsTitles();
         List<String> productNames = new ArrayList<>();
 
         for (WebElement name : names) {
@@ -78,7 +78,7 @@ public class ProductCatalog extends DriverManager {
     }
 
     private List<Double> getPrices() {
-        List<WebElement> prices = driver.findElements(By.cssSelector(".shelf-item__price .val b"));
+        List<WebElement> prices = homePage.getProductsPrices();
         List<Double> productPrices = new ArrayList<>();
 
         for (WebElement price : prices) {
@@ -102,8 +102,6 @@ public class ProductCatalog extends DriverManager {
                 break;
         }
     }
-
-
 
     private boolean isSorted(boolean ascending) {
         List<Double> prices = getPrices();
@@ -192,7 +190,7 @@ public class ProductCatalog extends DriverManager {
         if (getPrices().size() != cards) return false;
 
         // check if each card has image and image src is not blank
-        List<WebElement> images = driver.findElements(By.cssSelector(".shelf-item__thumb img"));
+        List<WebElement> images = homePage.getThumbs();
         if (images.size() != cards) return false;
         for (WebElement img : images) {
             String srcLink = img.getAttribute("src");
@@ -200,7 +198,7 @@ public class ProductCatalog extends DriverManager {
         }
 
         // check if each card has add to cart button
-        List<WebElement> buttons = driver.findElements(By.cssSelector(".shelf-item__buy-btn"));
+        List<WebElement> buttons = homePage.getAddToCartButtons();
         if (buttons.size() != cards) return false;
         for (WebElement button : buttons) {
             if (!button.isDisplayed()) return false;
@@ -214,7 +212,7 @@ public class ProductCatalog extends DriverManager {
 
         // check if banner and cards are 25
         waitForCount(25);
-        Assert.assertTrue(driver.findElement(By.cssSelector(".products-found")).getText().contains("25 Product(s) found"), "Banner text not correct");
+        Assert.assertTrue(homePage.getProductsFoundText().contains("25 Product(s) found"), "Banner text not correct");
 
         // check number of products for each vendor
         Assert.assertEquals(countProductsOf("Apple"), 9, "Apple products not 9");

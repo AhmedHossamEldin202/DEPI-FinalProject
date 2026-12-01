@@ -18,8 +18,6 @@ public class HomePage {
     private By ordersButton     = By.cssSelector("#orders");
     private By offersButton     = By.cssSelector("#offers");
     private By cartFlyoutButton = By.cssSelector(".bag.bag--float-cart-closed");
-    private By imageThumb       = By.cssSelector(".shelf-item__thumb img");
-    private By favIcon          = By.cssSelector(".Button.clicked");
     private By cartQuantity     = By.cssSelector(".float-cart span .bag__quantity");
     private By appleVendor      = By.cssSelector("input[value='Apple'] + span.checkmark");
     private By samsungVendor    = By.cssSelector("input[value='Samsung'] + span.checkmark");
@@ -27,10 +25,15 @@ public class HomePage {
     private By onePlusVendor    = By.cssSelector("input[value='OnePlus'] + span.checkmark");
     private By userNameText     = By.cssSelector(".username");
     private By productsFound    = By.cssSelector(".products-found");
-    private By productCard      = By.cssSelector(".shelf-item");
     private By openCartDrawer   = By.cssSelector(".bag.bag--float-cart-closed");
     private By closeCartDrawer  = By.cssSelector(".float-cart__close-btn");
-    private By orderBy          =By.cssSelector(".sort select option");
+    private By productCard      = By.cssSelector(".shelf-item");
+    private By favIcon          = By.cssSelector(".Button.clicked");
+    private By imageThumb       = By.cssSelector(".shelf-item__thumb img");
+    private By productTitle     = By.cssSelector(".shelf-item__title");
+    private By productPrice     = By.cssSelector(".shelf-item__price .val b");
+    private By addToCartButtons = By.cssSelector(".shelf-item__buy-btn");
+    private By orderBy          = By.cssSelector(".sort select option");
 
     public void addToCartById(int id) {
         String select = "[id='" + id + "'] .shelf-item__buy-btn";
@@ -42,10 +45,20 @@ public class HomePage {
     }
 
     // actions
-    public List<WebElement> getOrderByOptions ()
-    {
-        return driver.findElements(orderBy);
+    public List<WebElement> getAddToCartButtons() {
+        return driver.findElements(addToCartButtons);
+    }
 
+    public List<WebElement> getProductsPrices() {
+        return driver.findElements(productPrice);
+    }
+
+    public List<WebElement> getProductsTitles() {
+        return driver.findElements(productTitle);
+    }
+
+    public List<WebElement> getOrderByOptions () {
+        return driver.findElements(orderBy);
     }
 
     public CartDrawer openCartDrawer() {
