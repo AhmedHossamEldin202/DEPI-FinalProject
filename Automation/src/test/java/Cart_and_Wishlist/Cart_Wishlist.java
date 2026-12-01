@@ -4,10 +4,6 @@ import Pages.CartDrawer;
 import Pages.FavouritesPage;
 import Pages.LoginPage;
 import base.DriverManager;
-import com.sun.source.tree.AssertTree;
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
