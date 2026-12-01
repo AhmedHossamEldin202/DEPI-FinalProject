@@ -30,7 +30,7 @@ public class HomePage {
     private By productCard      = By.cssSelector(".shelf-item");
     private By openCartDrawer   = By.cssSelector(".bag.bag--float-cart-closed");
     private By closeCartDrawer  = By.cssSelector(".float-cart__close-btn");
-
+    private By orderBy          =By.cssSelector(".sort select option");
     public void addToCartById(int id) {
         String select = "[id='" + id + "'] .shelf-item__buy-btn";
         driver.findElement(By.cssSelector(select)).click();
@@ -41,6 +41,12 @@ public class HomePage {
     }
 
     // actions
+    public List<WebElement> getOrderByOptions ()
+    {
+        return driver.findElements(orderBy);
+
+    }
+
     public CartDrawer openCartDrawer() {
         driver.findElement(openCartDrawer).click();
         return new CartDrawer(driver);

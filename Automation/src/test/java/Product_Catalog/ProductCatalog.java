@@ -18,60 +18,34 @@ public class ProductCatalog extends DriverManager {
     private void waitForCards() throws InterruptedException {
         // check every half second until products are shown (stop after 15 seconds)
         for (int i = 0; i < 30; ++i) {
-            if (!driver.findElements(By.cssSelector(".shelf-item")).isEmpty()) {
+            if (homePage.getProductsCount()>0) {
                 return;
             }
             Thread.sleep(500);
         }
     }
 
-    private int getCardsCount() {
-        return driver.findElements(By.cssSelector(".shelf-item")).size();
-    }
-
     private int getBannerCount() {
-        // get banner (25 Product(s) found.)
-        List<WebElement> banner = driver.findElements(By.cssSelector(".products-found"));
-        if (banner.isEmpty()) {
-            return -1;
-        }
-
         // get the number from banner text
-        String digits = banner.get(0).getText().replaceAll("[^0-9]", "");
+        String digits = homePage.getProductsFoundText().replaceAll("[^0-9]", "");
         return digits.isEmpty() ? -1 : Integer.parseInt(digits);
     }
 
     private void waitForCount(int expected) throws InterruptedException {
         // check every half second until banner and cards show the expected number (stop after 10 seconds)
         for (int i = 0; i < 20; ++i) {
-            if (getBannerCount() == expected && getCardsCount() == expected) {
+            if (getBannerCount() == expected && homePage.getProductsCount() == expected) {
                 return;
             }
             Thread.sleep(500);
         }
-        Assert.fail("Expected " + expected + " products but banner shows " + getBannerCount() + " and cards are " + getCardsCount());
+        Assert.fail("Expected " + expected + " products but banner shows " + getBannerCount() + " and cards are " + homePage.getProductsCount());
     }
 
-    private void clickVendor(String vendor) {
-        // get all vendors checkboxes
-        List<WebElement> vendors = driver.findElements(By.cssSelector(".checkmark"));
-
-        // search for the vendor and click on it (click again to deselect)
-        for (WebElement v : vendors) {
-            if (v.getText().trim().equalsIgnoreCase(vendor)) {
-                v.click();
-                return;
-            }
-        }
-        Assert.fail("Vendor not found: " + vendor);
-    }
 
     private void sortBy(String optionText) {
-        // get all options in order by dropdown
-        List<WebElement> options = driver.findElements(By.cssSelector(".sort select option"));
-
         // search for the option and click on it
-        for (WebElement option : options) {
+        for (WebElement option : homePage.getOrderByOptions()) {
             if (option.getText().trim().equalsIgnoreCase(optionText)) {
                 option.click();
                 return;
@@ -82,7 +56,7 @@ public class ProductCatalog extends DriverManager {
 
     private String getSelectedSort() {
         // get all options in order by dropdown
-        List<WebElement> options = driver.findElements(By.cssSelector(".sort select option"));
+        List<WebElement> options =  homePage.getOrderByOptions();
 
         // return the text of the selected option
         for (WebElement option : options) {
@@ -112,6 +86,24 @@ public class ProductCatalog extends DriverManager {
         }
         return productPrices;
     }
+    private void clickVendor(String vendor) {
+        switch (vendor) {
+            case "Apple":
+                homePage.clickOnAppleVendor();
+                break;
+            case "Samsung":
+                homePage.clickOnSamsungVendor();
+                break;
+            case "Google":
+                homePage.clickOnGoogleVendor();
+                break;
+            case "OnePlus":
+                homePage.clickOnOnePlusVendor();
+                break;
+        }
+    }
+
+
 
     private boolean isSorted(boolean ascending) {
         List<Double> prices = getPrices();
@@ -189,7 +181,7 @@ public class ProductCatalog extends DriverManager {
     }
 
     private boolean isCardsComplete() {
-        int cards = getCardsCount();
+        int cards = homePage.getProductsCount();
 
         // check if all names are not blank
         for (String name : getNames()) {
@@ -305,7 +297,7 @@ public class ProductCatalog extends DriverManager {
             // click on vendor and check banner and cards
             clickVendor(vendors[i]);
             waitForCount(expected[i]);
-            Assert.assertEquals(getBannerCount(), getCardsCount(), "Banner and cards are different for " + vendors[i]);
+            Assert.assertEquals(getBannerCount(), homePage.getProductsCount(), "Banner and cards are different for " + vendors[i]);
             sum += getBannerCount();
 
             // click on vendor again to deselect it
