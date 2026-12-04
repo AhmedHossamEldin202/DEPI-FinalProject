@@ -29,8 +29,9 @@ public class DriverManager {
     }
 
     @BeforeMethod
-    protected void openHomePage() {
+    protected void openHomePage() throws InterruptedException {
         driver.get(homePageURL);
+        waitOpenNewPage();
     }
 
     @AfterClass

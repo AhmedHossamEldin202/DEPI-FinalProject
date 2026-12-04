@@ -43,8 +43,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth001_successfulLoginWithImages() throws InterruptedException {
-        waitOpenNewPage();
-
         // click on sign in button
         LoginPage loginPage = homePage.clickOnSigninButton();
 
@@ -66,8 +64,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth002_successfulLoginWithOutImages() throws InterruptedException {
-        waitOpenNewPage();
-
         // click on sign in button
         LoginPage loginPage = homePage.clickOnSigninButton();
 
@@ -89,8 +85,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth003_successfulLoginWithExistingOrders() throws InterruptedException {
-        waitOpenNewPage();
-
         // click on sign in button
         LoginPage loginPage = homePage.clickOnSigninButton();
 
@@ -113,8 +107,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth004_successfulLoginWithExistingWishlist() throws InterruptedException {
-        waitOpenNewPage();
-
         // click on sign in button
         LoginPage loginPage = homePage.clickOnSigninButton();
 
@@ -137,8 +129,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth005_failLoginWithLockedUser() throws InterruptedException {
-    waitOpenNewPage();
-
         // click on sign in button
         LoginPage loginPage = homePage.clickOnSigninButton();
 
@@ -163,8 +153,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth006_failLoginWithBlankUserNameAndShowApiError() throws InterruptedException {
-        waitOpenNewPage();
-
         // click on sign in button
         LoginPage loginPage = homePage.clickOnSigninButton();
 
@@ -186,8 +174,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth007_failLoginWithInvalidUserNameAndShowApiError() throws InterruptedException {
-        waitOpenNewPage();
-
         // click on sign in button
         LoginPage loginPage = homePage.clickOnSigninButton();
 
@@ -212,8 +198,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth008_failLoginWithInCorrectUserNameAndShowApiError() throws InterruptedException {
-        waitOpenNewPage();
-
         // click on sign in button
         LoginPage loginPage = homePage.clickOnSigninButton();
 
@@ -238,8 +222,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth011_failLoginWithInvalidPasswordAndShowApiError() throws InterruptedException {
-        waitOpenNewPage();
-
         // click on sign in button
         LoginPage loginPage = homePage.clickOnSigninButton();
 
@@ -264,8 +246,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth012_successfulLoginWithImagesTwoTimes() throws InterruptedException {
-        waitOpenNewPage();
-
         for (int i = 0; i < 2; ++i) {
             // click on sign in button
             LoginPage loginPage = homePage.clickOnSigninButton();
@@ -292,8 +272,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth013_successfulLoginWithImagesAndWithoutImages() throws InterruptedException {
-        waitOpenNewPage();
-
         String[] userNames = {"demouser", "fav_user"};
         for (int i = 0; i < 2; ++i) {
             // click on sign in
@@ -322,8 +300,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth014_failLoginWithBlankPasswordAndShowApiError() throws InterruptedException {
-        waitOpenNewPage();
-
         // click on sign in button
         LoginPage loginPage = homePage.clickOnSigninButton();
 
@@ -350,8 +326,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth016_verifyCartClearWhenLogout() throws InterruptedException {
-        waitOpenNewPage();
-
         // click on sign in button
         LoginPage loginPage = homePage.clickOnSigninButton();
 
@@ -383,8 +357,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth017_verifyRedirectionToSigningWhenPressOrdersWithoutLogging() throws InterruptedException {
-        waitOpenNewPage();
-
         // click on orders
         homePage.clickOnOrdersButton();
 
@@ -399,8 +371,6 @@ public class Authentication extends DriverManager {
 
     @Test
     public void tcAuth018_cartQuantityUpdatedWhenReSigning() throws InterruptedException {
-        waitOpenNewPage();
-
         Integer beforeReSignin = -1, afterReSignin = -1;
         for (int i = 0; i < 2; ++i) {
             // click on sign in button
