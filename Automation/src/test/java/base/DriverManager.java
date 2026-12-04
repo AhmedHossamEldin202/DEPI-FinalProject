@@ -30,7 +30,9 @@ public class DriverManager {
 
     @BeforeMethod
     protected void openHomePage() throws InterruptedException {
+        driver.manage().deleteAllCookies();
         driver.get(homePageURL);
+        driver.navigate().refresh();
         waitOpenNewPage();
     }
 
