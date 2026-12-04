@@ -8,10 +8,6 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class Cart_Wishlist extends DriverManager {
-    private void waitOpenNewPage() throws InterruptedException {
-        Thread.sleep(500);
-    }
-
     @Test
     public void tcCart001_successAddToCartWithoutLogin() {
         // click on add to cart

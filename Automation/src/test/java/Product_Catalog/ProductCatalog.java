@@ -9,11 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProductCatalog extends DriverManager {
-
-    private void waitOpenNewPage() throws InterruptedException {
-        Thread.sleep(1000);
-    }
-
     private void waitForCards() throws InterruptedException {
         // check every half second until products are shown (stop after 15 seconds)
         for (int i = 0; i < 30; ++i) {

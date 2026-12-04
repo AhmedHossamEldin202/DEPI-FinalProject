@@ -24,6 +24,10 @@ public class DriverManager {
         return driver;
     }
 
+    protected void waitOpenNewPage() throws InterruptedException {
+        Thread.sleep(500);
+    }
+
     @BeforeMethod
     protected void openHomePage() {
         driver.get(homePageURL);

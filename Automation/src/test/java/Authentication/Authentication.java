@@ -41,10 +41,6 @@ public class Authentication extends DriverManager {
         return ! favProducts.isEmpty();
     }
 
-    private void waitOpenNewPage() throws InterruptedException {
-        Thread.sleep(500);
-    }
-
     @Test
     public void tcAuth001_successfulLoginWithImages() throws InterruptedException {
         waitOpenNewPage();

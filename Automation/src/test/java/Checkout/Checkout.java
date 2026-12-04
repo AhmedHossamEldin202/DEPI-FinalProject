@@ -9,12 +9,6 @@ import org.testng.annotations.Test;
 import java.util.List;
 
 public class Checkout extends DriverManager {
-
-    private void waitOpenNewPage() throws InterruptedException {
-        Thread.sleep(1000);
-    }
-
-
     private CheckoutPage goToShippingForm() throws InterruptedException {
         // login with demouser
         LoginPage login = homePage.clickOnSigninButton();
