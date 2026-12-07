@@ -1,0 +1,275 @@
+﻿Issue Type,Summary,Description,Priority,Environment,Labels
+Bug,[BUG_001] Clicking Favourite heart icon as Guest redirects to Sign In but does not save the product after login,"*Bug ID:* BUG_001
+*Related Test Case:* TC_E2E_010
+*Module:* E2E Integration & Cross-Browser
+*Severity:* Medium
+*Reported By:* Ahmed HossamEldin
+
+*Pre-Condition:*
+User is on https://bstackdemo.com/ as Guest (not logged in).
+
+*Steps to Reproduce:*
+1. Open https://bstackdemo.com/ while logged out.
+2. Click the heart icon on 'iPhone 12'.
+3. Page redirects to /signin.
+4. Select 'demouser' and 'testingisfun99' and click 'Log In'.
+5. Check the heart icon on 'iPhone 12' and open 'Favourites' tab.
+
+*Expected Result:*
+After logging in, iPhone 12 should be added to Favourites automatically.
+
+*Actual Result:*
+User logs in and returns to the catalog, but iPhone 12 is not added to Favourites (user has to click the heart icon again).",Medium,Chrome 130 / Windows 11,"Sprint2,Medium_Severity"
+Bug,[BUG_002] Shopping cart items from one account stay in the cart after logging out and logging in with another account,"*Bug ID:* BUG_002
+*Related Test Case:* TC_E2E_011
+*Module:* E2E Integration & Cross-Browser
+*Severity:* High
+*Reported By:* Ahmed HossamEldin
+
+*Pre-Condition:*
+Browser opened at https://bstackdemo.com/.
+
+*Steps to Reproduce:*
+1. Log in as 'demouser' (password: testingisfun99).
+2. Click 'Add to cart' on 'iPhone 12' (cart badge = 1).
+3. Click 'Logout' in top header.
+4. Click 'Sign In' and log in with 'fav_user' (password: testingisfun99).
+5. Open the shopping cart.
+
+*Expected Result:*
+Each user account has its own separate cart; fav_user cart should be empty (0 items).
+
+*Actual Result:*
+iPhone 12 added by demouser is still inside fav_user cart after switching accounts.",High,Chrome 130 / Windows 11,"Sprint2,High_Severity"
+Bug,[BUG_003] password is shown as plain text in password field and not hidden as dots,"*Bug ID:* BUG_003
+*Related Test Case:* TC_AUTH_015
+*Module:* User Authentication & Accounts
+*Severity:* High
+*Reported By:* Yossef Ayman
+
+*Pre-Condition:*
+not logged
+
+*Steps to Reproduce:*
+1- open URL ""https://bstackdemo.com/signin""
+2- select ""demouser"" in user name field
+3- select or type ""testingisfun99"" in password field
+4- look at password field text
+
+*Expected Result:*
+password must be masked as dots (*****) so no one can read it
+
+*Actual Result:*
+password ""testingisfun99"" appears as normal readable text in the password box",High,Edge / Windows 10,"Sprint2,High_Severity"
+Bug,[BUG_004] cart items are not save previous status when re sigin in,"*Bug ID:* BUG_004
+*Related Test Case:* TC_AUTH_016
+*Module:* User Authentication & Accounts
+*Severity:* Medium
+*Reported By:* Yossef Ayman
+
+*Pre-Condition:*
+logged in by ""demouser"" and add at least 1 product to cart
+
+*Steps to Reproduce:*
+1- login with ""demouser"" and ""testingisfun99""
+2- add ""iPhone 12"" to cart
+3- press ""Logout"" button in header
+4- check cart icon counter
+
+*Expected Result:*
+cart must be cleared (0 items) when user logout from account
+
+*Actual Result:*
+user logged out but product stayed in cart and counter still shows 1",High,Edge / Windows 10,"Sprint2,Medium_Severity"
+Bug,[BUG_005] cart items are not cleared when user press logout button,"*Bug ID:* BUG_005
+*Related Test Case:* TC_AUTH_017
+*Module:* User Authentication & Accounts
+*Severity:* Medium
+*Reported By:* Yossef Ayman
+
+*Pre-Condition:*
+logged in by ""demouser""
+
+*Steps to Reproduce:*
+1- login with ""demouser"" and ""testingisfun99""
+2- add ""iPhone 12"" to cart
+3- press logout button in header
+4- re sign in with same username and password
+
+*Expected Result:*
+cart counter must to be 1
+
+*Actual Result:*
+cart counter = 0",High,Edge / Windows 10,"Sprint2,Medium_Severity"
+Bug,[BUG_006] Selecting 'Select' in 'Order by' dropdown does not reset product sorting to default order,"*Bug ID:* BUG_006
+*Related Test Case:* TC_CAT_015
+*Module:* Product Catalog,Filters&Sorting
+*Severity:* Low
+*Reported By:* Gehad Khamis Mahmoud
+
+*Pre-Condition:*
+1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is loaded with all 25 products.
+
+*Steps to Reproduce:*
+1. Open https://bstackdemo.com/ in Chrome (first card is iPhone 12 at $799).
+2. Select 'Lowest to highest' from the 'Order by' dropdown (first card becomes iPhone XR at $399).
+3. Open 'Order by' dropdown again and select 'Select'.
+4. Check the order of the products.
+
+*Expected Result:*
+Selecting 'Select' resets the grid back to the default product order starting with iPhone 12.
+
+*Actual Result:*
+The dropdown text changes to 'Select', but the products remain sorted from lowest to highest price.",Medium,Google Chrome / Windows 11,"Sprint2,Low_Severity"
+Bug,[BUG_007] Broken image icons shown instead of placeholder image for 'image_not_loading_user',"*Bug ID:* BUG_007
+*Related Test Case:* TC_CAT_016
+*Module:* Product Catalog,Filters&Sorting
+*Severity:* Medium
+*Reported By:* Gehad Khamis Mahmoud
+
+*Pre-Condition:*
+User is logged in with 'image_not_loading_user' (password: testingisfun99).
+
+*Steps to Reproduce:*
+1. Open https://bstackdemo.com/signin and log in as 'image_not_loading_user'.
+2. Scroll through the 25 product cards on the home page.
+3. Check the product image box on each card.
+
+*Expected Result:*
+When a product image fails to load, a clean default placeholder image should be displayed.
+
+*Actual Result:*
+All 25 product cards display a broken browser image icon (src="""") with no fallback placeholder.",High,Google Chrome / Windows 11,"Sprint2,Medium_Severity"
+Bug,[BUG_008] Decrement (-) button at quantity 1 does not remove item from cart,"*Bug ID:* BUG_008
+*Related Test Case:* TC_CART_006
+*Module:* Shopping Cart & Wishlist
+*Severity:* Low
+*Reported By:* wafik adel
+
+*Pre-Condition:*
+Flyout cart is open with an item having quantity equal to 1.
+
+*Steps to Reproduce:*
+1. Add iPhone 12 to cart (Qty = 1).
+2. Open the flyout cart.
+3. Click the - button next to iPhone 12.
+
+*Expected Result:*
+The line item is removed from the cart automatically and badge counter decrements to 0.
+
+*Actual Result:*
+The '-' button is disabled at quantity 1 and does not remove the item from the cart.",Medium,Chrome / Windows 10,"Sprint2,Low_Severity"
+Bug,[BUG_009] Clicking outside the open flyout cart drawer does not close the cart,"*Bug ID:* BUG_009
+*Related Test Case:* TC_CART_014
+*Module:* Shopping Cart & Wishlist
+*Severity:* Low
+*Reported By:* wafik adel
+
+*Pre-Condition:*
+Flyout cart drawer is currently open.
+
+*Steps to Reproduce:*
+1. Click Add to cart on any product so the flyout cart opens.
+2. Click anywhere on the product catalog page outside the cart drawer.
+
+*Expected Result:*
+The flyout cart drawer closes smoothly when clicking outside on the page.
+
+*Actual Result:*
+The cart drawer stays open blocking the right side of the page until the user clicks the small X icon.",Low,Chrome / Windows 10,"Sprint2,Low_Severity"
+Bug,"[BUG_010] Shipping address form accepts spaces only (""   "") in all mandatory fields and places the order","*Bug ID:* BUG_010
+*Related Test Case:* TC_CHK_015
+*Module:* Checkout Flow & Order History
+*Severity:* High
+*Reported By:* Gana Emad Eldin
+
+*Pre-Condition:*
+User is logged in as 'demouser' and on the /checkout page with 1 item in the cart.
+
+*Steps to Reproduce:*
+1. Log in as 'demouser', add 'iPhone 12' to cart, and click 'Checkout'.
+2. Enter spaces only ('   ') in First Name, Last Name, Address, State/Province, and Postal Code.
+3. Click 'Submit'.
+
+*Expected Result:*
+The form rejects spaces-only input, shows a required-field error message, and stays on the checkout page.
+
+*Actual Result:*
+No validation error is shown. The form accepts spaces in all fields and shows 'Your Order has been successfully placed.'",High,Google Chrome / Windows 11,"Sprint2,High_Severity"
+Bug,[BUG_011] Shipping form accepts numbers in First/Last Name and letters/symbols in Postal Code,"*Bug ID:* BUG_011
+*Related Test Case:* TC_CHK_016
+*Module:* Checkout Flow & Order History
+*Severity:* Medium
+*Reported By:* Gana Emad Eldin
+
+*Pre-Condition:*
+User is logged in as 'demouser' and on the /checkout page with 1 item in the cart.
+
+*Steps to Reproduce:*
+1. Log in as 'demouser', add 'iPhone 12' to cart, and click 'Checkout'.
+2. Enter '12345' in First Name, '67890' in Last Name, '@@@@' in Address, '111' in State/Province, and 'ABC@#$' in Postal Code.
+3. Click 'Submit'.
+
+*Expected Result:*
+The form shows validation errors for invalid characters in Name, State, and Postal Code fields.
+
+*Actual Result:*
+The form accepts all invalid characters/formats without any error and places the order.",Medium,Google Chrome / Windows 11,"Sprint2,Medium_Severity"
+Bug,[BUG_012] Downloaded order receipt PDF (confirmation.pdf) is missing customer name and shipping address,"*Bug ID:* BUG_012
+*Related Test Case:* TC_CHK_017
+*Module:* Checkout Flow & Order History
+*Severity:* Medium
+*Reported By:* Gana Emad Eldin
+
+*Pre-Condition:*
+User has just placed an order as 'demouser' and is on the /confirmation screen.
+
+*Steps to Reproduce:*
+1. Complete an order with First Name 'Gana', Last Name 'Emad', Address '12 Nasr City Street', State 'Cairo', Postal Code '11765'.
+2. On the confirmation screen, click 'Download order receipt'.
+3. Open the downloaded 'confirmation.pdf' file.
+
+*Expected Result:*
+The receipt PDF shows the order items, total price, customer name (Gana Emad), and shipping address.
+
+*Actual Result:*
+The PDF only lists the items and total price; the customer name and shipping address are completely missing.",Medium,Google Chrome / Windows 11,"Sprint2,Medium_Severity"
+Bug,[BUG_013] Newly placed order immediately shows status 'Delivered' in Orders page,"*Bug ID:* BUG_013
+*Related Test Case:* TC_CHK_018
+*Module:* Checkout Flow & Order History
+*Severity:* Low
+*Reported By:* Gana Emad Eldin
+
+*Pre-Condition:*
+User is logged in as 'demouser'.
+
+*Steps to Reproduce:*
+1. Log in as 'demouser', add 'iPhone 12' to cart, and submit the shipping form.
+2. Click 'Continue Shopping'.
+3. Click 'Orders' in the top header right away and check the order status.
+
+*Expected Result:*
+The newly placed order status should be 'Processing' or 'Order Placed'.
+
+*Actual Result:*
+The order status immediately says 'Delivered' the same second the order is placed.",Low,Google Chrome / Windows 11,"Sprint2,Low_Severity"
+Bug,[BUG_014] User can open /checkout directly via URL with an empty cart (0 items) and submit a $0.00 order,"*Bug ID:* BUG_014
+*Related Test Case:* TC_CHK_019
+*Module:* Checkout Flow & Order History
+*Severity:* High
+*Reported By:* Gana Emad Eldin
+
+*Pre-Condition:*
+User is logged in as 'demouser' and the cart is empty (badge shows 0).
+
+*Steps to Reproduce:*
+1. Log in as 'demouser' and make sure the cart has 0 items.
+2. Type https://bstackdemo.com/checkout in the browser URL bar and press Enter.
+3. Enter shipping details and click 'Submit'.
+
+*Expected Result:*
+The user is redirected back to the home catalog because the cart is empty.
+
+*Actual Result:*
+The checkout page opens with $0.00 total and allows submitting an empty order with 0 items.",High,Google Chrome / Windows 11,"Sprint2,High_Severity"

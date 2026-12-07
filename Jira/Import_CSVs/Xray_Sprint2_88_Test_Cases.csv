@@ -1,0 +1,828 @@
+﻿TCID,Test Type,Summary,Description,Priority,Action,Data,Expected Result,"Link ""Tests"""
+1,Manual,"[TC_AUTH_001] verify that a user can use website normally when choose user name ""demouser""","Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- select ""demouser"" choice in user name field
+3- select ""testingisfun99"" choice in password field
+4- press login button","user name ""demouser""
+password ""testingisfun99""","user must use website normally (images show, navigate, logout, ...)",BSTACK-11
+2,Manual,"[TC_AUTH_002] verify that a user can use website normally without images when choose user name ""image_not_loading_user""","Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- select ""image_not_loading_user"" choice in user name field
+3- select ""testingisfun99"" choice in password field
+4- press login button","user name ""image_not_loading_user""
+password ""testingisfun99""",user must not show product image,BSTACK-11
+3,Manual,"[TC_AUTH_003] verify that a user have orders in order list when choose user name ""existing_orders_user""","Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- select ""existing_orders_user"" choice in user name field
+3- select ""testingisfun99"" choice in password field
+4- press login button","user name ""existing_orders_user""
+password ""testingisfun99""",user must have already orders,BSTACK-11
+4,Manual,"[TC_AUTH_004] verify that a user have wishlist when choose user name ""fav_user""","Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- select ""fav_user"" choice in user name field
+3- select ""testingisfun99"" choice in password field
+4- press login button","user name ""fav_user""
+password ""testingisfun99""",user must have already wishlist,BSTACK-11
+5,Manual,"[TC_AUTH_005] verify that a user can't logged when choose user name ""locked_user""","Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- select ""locked_user"" choice in user name field
+3- select ""testingisfun99"" choice in password field
+4- press login button","user name ""locked_user""
+password ""testingisfun99""","user must show error massege ""Your account has been locked.""",BSTACK-11
+6,Manual,[TC_AUTH_006] verify that a user can't be logged when choose user name to be blank,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- select ""testingisfun99"" choice in password field
+3- press login button","user name "" ""
+password ""testingisfun99""","user must show error massege ""must enter username.""",BSTACK-11
+7,Manual,[TC_AUTH_007] verify that a user can't be logged when choose invalid user name,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- enter user name ""this_invalid""
+3- select ""testingisfun99"" choice in password field
+4- press login button","user name ""this_invalid""
+password ""testingisfun99""","user must show error massege ""invalid username.""",BSTACK-11
+8,Manual,[TC_AUTH_008] verify that a user can't be logged when replace '_' by space in chosen user name,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- enter user name ""fav_user""
+3- replace '_' by space
+4- select ""testingisfun99"" choice in password field
+5- press login button","user name ""fav user""
+password ""testingisfun99""",user must show error massege,BSTACK-11
+9,Manual,[TC_AUTH_009] verify that a user can enter valid username,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- enter username ""demouser""
+3- select ""testingisfun99"" choice in password field 
+4- press login button","user name ""demouser""
+password ""testingisfun99""","user must use website normally (images show, navigate, logout, ...)",BSTACK-11
+10,Manual,[TC_AUTH_010] verify that a user can enter valid password,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- select username ""demouser"" choice in user name field
+3- enter ""testingisfun99"" in password field 
+4- press login button","user name ""demouser""
+password ""testingisfun99""",user must logging,BSTACK-11
+11,Manual,[TC_AUTH_011] verify that a user can enter invalid password,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- select username ""demouser"" choice in user name field
+3- enter ""testingisfun00"" in password field 
+4- press login button","user name ""demouser""
+password ""testingisfun00""","user must show error massege ""invalid password""",BSTACK-11
+12,Manual,[TC_AUTH_012] verify that a user can logout from account then enter by same account,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- select username ""demouser""
+3- select password ""testingisfun99""
+4- press login button
+5- press logout button
+6- select username ""demouser""
+7- select password ""testingisfun99""","user name 1 ""demouser""
+password 2 ""testingisfun99""
+
+user name 2 ""demouser""
+password 2 ""testingisfun99""",user must enter to website normally,BSTACK-11
+13,Manual,[TC_AUTH_013] verify that a user can logout from account then enter by another account,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- select username ""demouser""
+3- select password ""testingisfun99""
+4- press login button
+5- press logout button
+6- select username ""fav_user""
+7- select password ""testingisfun99""","user name 1 ""demouser""
+password 2 ""testingisfun99""
+
+user name 2 ""fav_user""
+password 2 ""testingisfun99""",user must enter to website normally,BSTACK-11
+14,Manual,[TC_AUTH_014] verify that a user can't be logged when choose password to be blank,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- select ""demouser"" choice in user name field
+3- leave password field empty
+4- press login button","user name ""demouser""
+password "" ""","user must show error massege ""Invalid Password""",BSTACK-11
+15,Manual,[TC_AUTH_015] verify that password is hidden as dots when user select or type password,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/signin""
+2- select ""demouser"" in user name field
+3- select or type ""testingisfun99"" in password field
+4- check how password is shown in the field","user name ""demouser""
+password ""testingisfun99""",password must be hidden as dots (*****) for security,BSTACK-11
+16,Manual,[TC_AUTH_016] verify that cart items are cleared when user press logout button,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: logged in",High,"1- login with ""demouser"" and ""testingisfun99""
+2- add ""iPhone 12"" to cart
+3- press logout button in header
+4- check cart icon counter","user name ""demouser""
+password ""testingisfun99""
+product ""iPhone 12""",user must logout and cart counter must return to 0,BSTACK-11
+17,Manual,[TC_AUTH_017] verify that guest user is redirected to login page when click on Orders or Offers tab,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: not logged",High,"1- open URL ""https://bstackdemo.com/"" without login
+2- press on ""Orders"" or ""Offers"" button in top bar","URL ""https://bstackdemo.com/""","user must be redirected to ""/signin"" page first",BSTACK-11
+18,Manual,[TC_AUTH_018] Verify that the user's cart retains its previous status when logging out and signing back in,"Module: User Authentication & Accounts
+Role: customer
+Pre-Condition: logged in",High,"1- login with ""demouser"" and ""testingisfun99""
+2- add ""iPhone 12"" to cart
+3- press logout button in header
+4- re sign in with same username and password","user name ""demouser""
+password ""testingisfun99""
+product ""iPhone 12""",cart counter must to be 1,BSTACK-11
+19,Manual,[TC_CAT_001] Verify default catalog grid displays all 25 devices correctly,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",Highest,"1. Open https://bstackdemo.com/ in Chrome.
+2. Wait for the product grid to finish loading.
+3. Scroll through the whole grid and count the product cards.
+4. Check each card for image, device name, price, and 'Add to cart' button.
+5. Read the product count banner above the grid.",URL: https://bstackdemo.com/ | Browser: Google Chrome,"The product grid is displayed with exactly 25 product cards. Every card shows an image, the device name, a price, and an 'Add to cart' button. The count banner reads '25 Product(s) found.' The vendor filters (Apple, Samsung, Google, OnePlus) are shown unchecked and the order-by dropdown is on its default value.",BSTACK-12
+20,Manual,[TC_CAT_002] Single vendor filter: Apply 'Apple' and verify filtered subset count,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",Highest,"1. Open https://bstackdemo.com/ in Chrome.
+2. Note the default count banner (25 Product(s) found).
+3. Tick the 'Apple' checkbox in the Vendors filter.
+4. Count the visible product cards.
+5. Read the product count banner.
+6. Check the name of every visible product.",Filter: Apple (Vendors checkbox),"Only Apple devices (iPhone models) are displayed. The number of visible cards equals the number in the count banner ('N Product(s) found.') and N is less than 25. No Samsung, Google, or OnePlus device is shown. The 'Apple' checkbox stays ticked.",BSTACK-12
+21,Manual,[TC_CAT_003] Single vendor filter: Apply 'Samsung' and verify filtered subset count,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",Highest,"1. Open https://bstackdemo.com/ in Chrome.
+2. Note the default count banner (25 Product(s) found).
+3. Tick the 'Samsung' checkbox in the Vendors filter.
+4. Count the visible product cards.
+5. Read the product count banner.
+6. Check the name of every visible product.",Filter: Samsung (Vendors checkbox),"Only Samsung Galaxy devices are displayed. The number of visible cards equals the number in the count banner ('N Product(s) found.') and N is less than 25. No Apple, Google, or OnePlus device is shown. The 'Samsung' checkbox stays ticked.",BSTACK-12
+22,Manual,[TC_CAT_004] Multi-vendor filter (OR Logic): Apply 'Apple' + 'Google' simultaneously,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",High,"1. Open https://bstackdemo.com/ in Chrome.
+2. Tick the 'Apple' checkbox and record the count (A).
+3. Tick the 'Google' checkbox as well (keep Apple ticked).
+4. Count the visible product cards and read the count banner.
+5. Check the name of every visible product.
+6. Untick Apple only, record the Google-only count (G).",Filters: Apple + Google (Vendors checkboxes),Products from both Apple and Google are displayed together. The visible count equals Apple count (A) + Google count (G) and matches the count banner. No Samsung or OnePlus device is shown. Both checkboxes show as ticked while selected.,BSTACK-12
+23,Manual,[TC_CAT_005] Deselecting vendor filter restores original catalog count dynamically,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",High,"1. Open https://bstackdemo.com/ in Chrome and confirm the banner shows 25 Product(s) found.
+2. Tick the 'Apple' checkbox and confirm the grid is reduced.
+3. Untick the 'Apple' checkbox.
+4. Read the count banner and count the visible cards.
+5. Repeat with 'Samsung' ticked then unticked.",Filter: Apple (tick then untick),"After unticking the filter, the grid returns to all 25 devices immediately and the count banner returns to '25 Product(s) found.' No page reload is needed and no products are missing or duplicated.",BSTACK-12
+24,Manual,[TC_CAT_006] Verify product count banner dynamically matches visible card count,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",High,"1. Open https://bstackdemo.com/ in Chrome and compare the banner to the visible card count.
+2. Tick 'Apple' and compare the banner to the visible card count.
+3. Untick 'Apple', tick 'Samsung' and compare again.
+4. Repeat for 'Google' and 'OnePlus'.
+5. Tick two vendors together (Apple + Samsung) and compare again.","Filters: none, Apple, Samsung, Google, OnePlus (one at a time) and Apple + Samsung",After every filter change the number in the banner ('N Product(s) found.') equals the number of visible product cards. The banner updates immediately without a reload. The sum of the four single-vendor counts equals 25.,BSTACK-12
+25,Manual,[TC_CAT_007] Sort catalog by 'Lowest to highest' and assert ascending price order,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",Highest,"1. Open https://bstackdemo.com/ in Chrome.
+2. Open the 'Order by' dropdown.
+3. Select 'Lowest to highest'.
+4. Record the price of every card from top to bottom.
+5. Compare each price with the next one.
+6. Check the count banner.",Sort option: 'Lowest to highest',Products are ordered by price from the lowest to the highest (each price is less than or equal to the next). The lowest-priced device is first and the highest is last. All 25 products are still shown and the banner still reads '25 Product(s) found.',BSTACK-12
+26,Manual,[TC_CAT_008] Sort catalog by 'Highest to lowest' and assert descending price order,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",Highest,"1. Open https://bstackdemo.com/ in Chrome.
+2. Open the 'Order by' dropdown.
+3. Select 'Highest to lowest'.
+4. Record the price of every card from top to bottom.
+5. Compare each price with the next one.
+6. Check the count banner.",Sort option: 'Highest to lowest',Products are ordered by price from the highest to the lowest (each price is greater than or equal to the next). The highest-priced device is first and the lowest is last. All 25 products are still shown and the banner still reads '25 Product(s) found.',BSTACK-12
+27,Manual,[TC_CAT_009] Combine active vendor filter (e.g. Samsung) with price sorting,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",High,"1. Open https://bstackdemo.com/ in Chrome.
+2. Tick the 'Samsung' checkbox and record the count.
+3. Select 'Lowest to highest' in the 'Order by' dropdown and record the prices.
+4. Select 'Highest to lowest' and record the prices.
+5. Untick 'Samsung' while the sort is still active.
+6. Check the count banner and price order.",Filter: Samsung | Sort options: 'Lowest to highest' then 'Highest to lowest',"With Samsung ticked, only Samsung devices are shown and sorted correctly in ascending, then descending, price order. Changing the sort keeps the filter and the same count. After unticking Samsung, all 25 devices return and the selected price order still applies. The banner always matches the visible cards.",BSTACK-12
+28,Manual,[TC_CAT_010] Single vendor filter: Apply 'OnePlus' and verify filtered subset count,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",High,"1. Open https://bstackdemo.com/ in Chrome.
+2. Note the default count banner (25 Product(s) found).
+3. Tick the 'OnePlus' checkbox in the Vendors filter.
+4. Count the visible product cards.
+5. Read the product count banner.
+6. Check the name of every visible product.",Filter: OnePlus (Vendors checkbox),"Only OnePlus devices are displayed. The number of visible cards equals the number in the count banner ('N Product(s) found.') and N is less than 25. No Apple, Samsung, or Google device is shown. The 'OnePlus' checkbox stays ticked.",BSTACK-12
+29,Manual,[TC_CAT_011] Single vendor filter: Apply 'Google' and verify filtered subset count,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",High,"1. Open https://bstackdemo.com/ in Chrome.
+2. Note the default count banner (25 Product(s) found).
+3. Tick the 'Google' checkbox in the Vendors filter.
+4. Count the visible product cards.
+5. Read the product count banner.
+6. Check the name of every visible product.",Filter: Google (Vendors checkbox),"Only Google Pixel devices are displayed. The number of visible cards equals the number in the count banner ('N Product(s) found.') and N is less than 25. No Apple, Samsung, or OnePlus device is shown. The 'Google' checkbox stays ticked.",BSTACK-12
+30,Manual,[TC_CAT_012] Select all four vendor filters simultaneously and verify full catalog,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",Medium,"1. Open https://bstackdemo.com/ in Chrome.
+2. Tick 'Apple'.
+3. Tick 'Samsung'.
+4. Tick 'Google'.
+5. Tick 'OnePlus'.
+6. Count the visible product cards and read the count banner.",Filters: Apple + Samsung + Google + OnePlus (all ticked),All 25 devices are displayed with no duplicate or missing cards. The count banner reads '25 Product(s) found.' All four checkboxes show as ticked.,BSTACK-12
+31,Manual,[TC_CAT_013] Verify selected sort order is preserved when changing vendor filters,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",High,"1. Open https://bstackdemo.com/ in Chrome.
+2. Select 'Lowest to highest' in the 'Order by' dropdown.
+3. Tick the 'Apple' checkbox and record the prices.
+4. Tick the 'Google' checkbox as well and record the prices.
+5. Untick 'Apple' and record the prices.
+6. Check that the 'Order by' dropdown still shows 'Lowest to highest'.","Sort option: 'Lowest to highest' | Filters: Apple, then Apple + Google",After every filter change the 'Order by' dropdown still shows 'Lowest to highest' and the visible products stay in ascending price order. The count banner always matches the visible cards.,BSTACK-12
+32,Manual,[TC_CAT_014] Verify product card details remain correct after filtering and sorting,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",High,"1. Open https://bstackdemo.com/ in Chrome and record the name, price, and image of 3 devices from the default grid.
+2. Tick the 'Samsung' checkbox.
+3. Select 'Highest to lowest' in the 'Order by' dropdown.
+4. Find the same 3 Samsung devices (if present) or any 3 visible cards and compare their name, price, and image with the default grid.
+5. Check that every visible card still has an 'Add to cart' button.",Filter: Samsung | Sort option: 'Highest to lowest',"Each device keeps the same name, price, and image as in the default grid. Every card shows an 'Add to cart' button. No broken images, missing prices, or mixed-up details appear after filtering and sorting.",BSTACK-12
+33,Manual,[TC_CAT_015] Reset 'Order by' dropdown back to 'Select' after sorting by price,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) No login required (guest user). 
+4) Page freshly loaded with no filters or sorting applied.",Medium,"1. Open https://bstackdemo.com/ in Chrome and note the first product in the default grid (iPhone 12).
+2. Select 'Lowest to highest' from the 'Order by' dropdown (first product becomes iPhone XR).
+3. Open the 'Order by' dropdown again and choose 'Select'.
+4. Check the order of the product cards in the grid.",Sort option: 'Lowest to highest' then back to 'Select',Selecting 'Select' returns the product grid to its original default order starting with iPhone 12.,BSTACK-12
+34,Manual,[TC_CAT_016] Verify fallback placeholder image when product images fail to load ('image_not_loading_user'),"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) User is logged in with 'image_not_loading_user' (password: testingisfun99).",High,"1. Open https://bstackdemo.com/signin and log in with 'image_not_loading_user'.
+2. Wait for the catalog grid to load.
+3. Check the image area of all 25 product cards.",Username: image_not_loading_user | Password: testingisfun99,Each product card displays a fallback placeholder image so the card layout does not look broken.,BSTACK-12
+35,Manual,[TC_CAT_017] Verify 'Free shipping' badge and installment calculation on product cards,"Module: Product Catalog,Filters&Sorting
+Role: customer
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable.",Low,"1. Open https://bstackdemo.com/ in Chrome.
+2. Check the 'Free shipping' tag on the product cards.
+3. Check the installment text below the price on iPhone 12 and Galaxy S20.","Sample Product: iPhone 12 ($799.00, 9 installments of $88.78)",Every card displays the 'Free shipping' badge and the installment amount equals price divided by number of installments.,BSTACK-12
+36,Manual,"[TC_CART_001] Verify that the customer can click on ""Add to the card "" and open","Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: The customer has valid username & password",High,"1. Navigate to home page.
+2. Locate any available product card.
+3. Click the 'Add to cart' button.",Product: iPhone 12,"The responsive flyout cart drawer slides open automatically 
+from the right side displaying the added item.",BSTACK-13
+37,Manual,[TC_CART_002] Verify header badge counter increments matching total item quantity,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Cart is initially empty (0 items) and user is on the home page.",High,"1. Click 'Add to cart' on iPhone 12.
+2. Observe the cart badge counter.
+3. Click 'Add to cart' on Galaxy S20.","Product 1: iPhone 12
+Product 2: Galaxy S20","Cart badge counter increments from 0 to 1, then to 2 matching 
+the exact total quantity in the cart.",BSTACK-13
+38,Manual,"[TC_CART_003] Add identical item twice increments item quantity without
+ creating a duplicate row","Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Cart is empty and user is on the home page.",High,"1. Click 'Add to cart' on iPhone 12.
+2. Close flyout cart.
+3. Click 'Add to cart' on iPhone 12 a second time.",Product: iPhone 12 (Qty: 2),"Only one row appears for iPhone 12 in the cart, and its quantity updates to 2.",BSTACK-13
+39,Manual,[TC_CART_004] Click quantity increment (+) updates line item quantity and total subtotal,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Flyout cart is open with at least 1 item (iPhone 12, Unit Price: $799.00).",High,"1. Open the flyout cart.
+2. Click the + button next to iPhone 12.","Product: iPhone 12
+Initial Qty: 1","Item quantity increases to 2, badge counter updates to 2, and
+ Subtotal updates to $1598.00.",BSTACK-13
+40,Manual,[TC_CART_005] Click quantity decrement (-) updates line item quantity and total subtotal,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Flyout cart is open with an item having quantity >= 2.",High,"1. Open the flyout cart.
+2. Click the - button next to iPhone 12.","Product: iPhone 12
+Initial Qty: 2","Item quantity decreases from 2 to 1, badge counter updates to 1, and 
+Subtotal decreases by one unit price.",BSTACK-13
+41,Manual,[TC_CART_006] Decrement item quantity at 1 removes line item from cart automatically,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Flyout cart is open with an item having quantity equal to 1.",High,"1. Open the flyout cart.
+2. Locate item with quantity 1.
+3. Click the - button.","Product: iPhone 12
+Initial Qty: 1",The line item is removed from the cart automatically and badge counter decrements by 1.,BSTACK-13
+42,Manual,[TC_CART_007] Click item delete (x) button removes line item immediately,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Flyout cart is open with one or more items.",High,"1. Open the flyout cart.
+2. Click the 'x' (remove) icon on the top-right of the item row.",Product: iPhone 12,The selected item is removed immediately from the cart and Subtotal recalculates accordingly.,BSTACK-13
+43,Manual,[TC_CART_008] Verify empty cart state displays 'Add some products in the cart',"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Cart has 0 items.",Low,"1. Ensure no items are in the cart.
+2. Click the cart bag icon in the top header to open the flyout drawer.",,Flyout cart opens and displays the empty state message: 'Add some products in the cart'.,BSTACK-13
+44,Manual,[TC_CART_009] Verify Subtotal calculation matches sum of (Unit Price * Quantity) across all items,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Cart contains multiple products with different quantities.",Highest,"1. Add 2 units of iPhone 12 and 1 unit of Pixel 4 to cart.
+2. Open flyout cart and check the Subtotal value.","iPhone 12 ($799 x 2)
+Pixel 4 ($899 x 1)",Subtotal accurately equals $2497.00 ((799 * 2) + (899 * 1)).,BSTACK-13
+45,Manual,[TC_CART_010] Verify installment breakdown calculation updates dynamically with Subtotal changes,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Flyout cart is open with at least 1 item.",Low,"1. Open flyout cart with 1 item.
+2. Note the monthly installment text ('OR UP TO 9 x $...').
+3. Click '+' to increment quantity.",Product: iPhone 12 ($799.00),The monthly installment amount recalculates dynamically proportional to the new Subtotal.,BSTACK-13
+46,Manual,[TC_CART_011] Close flyout cart drawer by clicking the close (X) icon,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Flyout cart drawer is currently open.",Low,"1. Open the flyout cart.
+2. Click the 'X' close button on the top-left edge of the drawer.",,The flyout cart drawer collapses smoothly and returns focus to the main product catalog.,BSTACK-13
+47,Manual,[TC_CART_012] Persist cart items and quantities after browser page refresh,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Cart contains at least 1 item.",Medium,"1. Add iPhone 12 to cart.
+2. Reload/refresh the browser tab (F5).
+3. Check badge counter and open cart.",Product: iPhone 12 (Qty: 1),Cart retains iPhone 12 with quantity 1 and accurate Subtotal after page reload.,BSTACK-13
+48,Manual,[TC_CART_013] Verify 'Checkout' button behavior when cart is empty,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Cart is empty (0 items) and flyout cart is open.",Medium,"1. Open empty flyout cart.
+2. Observe or click the 'Continue Shopping' / 'Checkout' action button.",,System prevents proceeding to checkout with an empty cart and displays 'Continue Shopping' instead of 'Checkout'.,BSTACK-13
+49,Manual,[TC_WISH_001] Click product favourite heart icon while logged out redirects to Sign In page,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: User is logged out ('Sign In' is visible in header).",High,"1. Navigate to home page while logged out.
+2. Click the heart icon on any product card.",Product: iPhone 12,User is redirected to the /signin login page.,BSTACK-13
+50,Manual,[TC_WISH_002] Toggle product favourite heart icon while logged in highlights heart and adds item to Wishlist,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: User is logged in (demouser / testingisfun99).",High,"1. Log in with valid credentials.
+2. Click the grey heart icon on iPhone 12.","User: demouser
+Product: iPhone 12",The heart icon turns highlighted/active (yellow/red) and the product is added to the Wishlist.,BSTACK-13
+51,Manual,[TC_WISH_003] Navigate to 'Favourites' tab displays all wishlisted products with accurate details,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: User is logged in and has added 2 items to Wishlist.",High,"1. Favourite iPhone 12 and Galaxy S20.
+2. Click the 'Favourites' link in the top navigation bar.","User: demouser
+Products: iPhone 12, Galaxy S20","Favourites page loads displaying only iPhone 12 and Galaxy S20 with accurate image, title, and price.",BSTACK-13
+52,Manual,[TC_WISH_004] Toggle active heart icon inside 'Favourites' removes item from Wishlist,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: User is logged in and viewing the 'Favourites' page with at least 1 item.",Medium,"1. Navigate to 'Favourites' tab.
+2. Click the highlighted heart icon on iPhone 12.","User: demouser
+Product: iPhone 12",iPhone 12 is immediately removed from the Favourites list and the counter updates.,BSTACK-13
+53,Manual,[TC_WISH_005] Click 'Add to cart' from 'Favourites' page adds wishlisted item directly to cart,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: User is logged in and on the 'Favourites' page with at least 1 wishlisted product.",Medium,"1. Open 'Favourites' tab.
+2. Click 'Add to cart' on iPhone 12.","User: demouser
+Product: iPhone 12","Flyout cart opens with iPhone 12 added, and cart badge counter increments by 1.",BSTACK-13
+54,Manual,[TC_WISH_006] Persist wishlisted items across page reloads,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: User is logged in and has at least 1 item in Wishlist.",Medium,"1. Favourite iPhone 12 on home page.
+2. Refresh the browser page (F5).
+3. Check heart icon state and 'Favourites' tab.","User: demouser
+Product: iPhone 12",iPhone 12 remains highlighted and listed inside the 'Favourites' tab after refresh.,BSTACK-13
+55,Manual,[TC_WISH_007] Verify empty Wishlist state displays '0 Product(s) found.' when no items are favourited,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: User is logged in and has no wishlisted items.",Low,"1. Ensure no items are favourited.
+2. Click 'Favourites' in the top header.",User: demouser,Favourites page displays '0 Product(s) found.' with an empty product grid.,BSTACK-13
+56,Manual,[TC_CART_014] Verify clicking outside the open flyout cart drawer closes the drawer,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Flyout cart drawer is currently open.",Low,"1. Add iPhone 12 to cart so the flyout cart drawer opens.
+2. Click anywhere on the main product catalog outside the cart drawer.",Product: iPhone 12,The flyout cart drawer closes when clicking outside on the page background.,BSTACK-13
+57,Manual,[TC_CART_015] Verify clicking 'Continue Shopping' button inside empty cart closes the drawer,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: Cart is empty (0 items) and flyout cart is open.",Low,"1. Open the empty flyout cart.
+2. Click the 'Continue Shopping' button at the bottom of the drawer.",,The flyout cart drawer closes and returns to the product catalog.,BSTACK-13
+58,Manual,[TC_WISH_008] Verify login with 'fav_user' displays pre-saved items in 'Favourites' tab,"Module: Shopping Cart & Wishlist
+Role: customer
+Pre-Condition: User is logged in as fav_user (password: testingisfun99).",High,"1. Log in using 'fav_user' and 'testingisfun99'.
+2. Click the 'Favourites' link in the top header.","User: fav_user
+Password: testingisfun99",Favourites page loads displaying the pre-saved wishlist items for fav_user.,BSTACK-13
+59,Manual,[TC_CHK_001] Click 'Checkout' with empty cart displays warning or disabled state,"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",Highest,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Make sure the cart is empty (badge shows 0).
+4. Click the cart icon to open the cart flyout.
+5. Check the flyout content and look for the 'Checkout' button.
+6. If a 'Checkout' button is shown, click it.","Username: demouser
+Password: testingisfun99
+Cart: empty","The flyout shows the empty cart message 'Add some products in the cart'. The Checkout action is disabled/hidden, or shows a warning if clicked. The user is NOT taken to the shipping address form and no order can be created.",BSTACK-14
+60,Manual,[TC_CHK_002] Click 'Checkout' with populated cart navigates to shipping form,"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",Highest,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Click 'Add to cart' on 'iPhone 12' (the cart flyout opens automatically).
+4. Check the cart flyout shows the item and the subtotal.
+5. Click 'Checkout'.","Username: demouser
+Password: testingisfun99
+Product: iPhone 12
+First Name: Gana
+Last Name: Emad
+Address: 12 Nasr City Street
+State/Province: Cairo
+Postal Code: 11765","The browser navigates to the checkout page (URL contains /checkout). The shipping address form is displayed with the fields First Name, Last Name, Address, State/Province, and Postal Code, and a Submit button. All fields are empty.",BSTACK-14
+61,Manual,[TC_CHK_003] Submit shipping form with all mandatory fields empty (validation error),"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",Highest,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Click 'Add to cart' on 'iPhone 12' (the cart flyout opens automatically).
+4. Click 'Checkout' in the cart flyout and wait for the shipping address form.
+5. Leave all five fields empty.
+6. Click 'Submit'.","All fields empty (First Name, Last Name, Address, State/Province, Postal Code)","A required-field error message is shown for each empty field (e.g. 'First Name is required', 'Last Name is required', 'Address is required', 'State is required', 'Postal Code is required'). The form stays on the checkout page. No confirmation message appears and the cart is unchanged.",BSTACK-14
+62,Manual,[TC_CHK_004] Submit shipping form with missing Postal Code (field error check),"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",High,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Click 'Add to cart' on 'iPhone 12' (the cart flyout opens automatically).
+4. Click 'Checkout' in the cart flyout and wait for the shipping address form.
+5. Enter First Name 'Gana', Last Name 'Emad', Address '12 Nasr City Street', and State/Province 'Cairo'.
+6. Leave Postal Code empty.
+7. Click 'Submit'.","First Name: Gana
+Last Name: Emad
+Address: 12 Nasr City Street
+State/Province: Cairo
+Postal Code: (empty)",An error message is shown for Postal Code (e.g. 'Postal Code is required'). No error is shown for the filled fields. The form stays on the checkout page and the confirmation message does not appear.,BSTACK-14
+63,Manual,[TC_CHK_005] Submit shipping form with valid data displays confirmation modal,"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",Highest,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Click 'Add to cart' on 'iPhone 12' (the cart flyout opens automatically).
+4. Click 'Checkout' in the cart flyout and wait for the shipping address form.
+5. Enter First Name 'Gana', Last Name 'Emad', Address '12 Nasr City Street', State/Province 'Cairo', and Postal Code '11765'.
+6. Click 'Submit'.","Username: demouser
+Password: testingisfun99
+Product: iPhone 12
+First Name: Gana
+Last Name: Emad
+Address: 12 Nasr City Street
+State/Province: Cairo
+Postal Code: 11765",No validation errors are shown. The order confirmation screen/modal is displayed (URL contains /confirmation) with the order success message and the 'Continue Shopping' button.,BSTACK-14
+64,Manual,[TC_CHK_006] Verify success message 'Your Order has been successfully placed',"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",Highest,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Click 'Add to cart' on 'iPhone 12' (the cart flyout opens automatically).
+4. Click 'Checkout' in the cart flyout and wait for the shipping address form.
+5. Enter First Name 'Gana', Last Name 'Emad', Address '12 Nasr City Street', State/Province 'Cairo', and Postal Code '11765'.
+6. Click 'Submit'.
+7. Read the message on the confirmation screen.","Username: demouser
+Password: testingisfun99
+Product: iPhone 12
+First Name: Gana
+Last Name: Emad
+Address: 12 Nasr City Street
+State/Province: Cairo
+Postal Code: 11766",The confirmation screen shows the message 'Your Order has been successfully placed.' with the correct wording and no typos. A 'Continue Shopping' button is displayed.,BSTACK-14
+65,Manual,[TC_CHK_007] Verify cart is cleared and reset to $0.00 following order placement,"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",Highest,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Click 'Add to cart' on 'iPhone 12' (the cart flyout opens automatically).
+4. Note the cart badge count and subtotal.
+5. Click 'Checkout' in the cart flyout and wait for the shipping address form.
+6. Enter First Name 'Gana', Last Name 'Emad', Address '12 Nasr City Street', State/Province 'Cairo', and Postal Code '11765'.
+7. Click 'Submit' and wait for the confirmation screen.
+8. Click 'Continue Shopping'.
+9. Check the cart badge and open the cart flyout.","Username: demouser
+Password: testingisfun99
+Product: iPhone 12
+First Name: Gana
+Last Name: Emad
+Address: 12 Nasr City Street
+State/Province: Cairo
+Postal Code: 11767","After the order, the cart badge shows 0, the flyout shows the empty cart message ('Add some products in the cart') and the subtotal is $0.00. The previously ordered item is no longer in the cart.",BSTACK-14
+66,Manual,[TC_CHK_008] Verify 'Continue Shopping' button redirects back to main catalog,"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",High,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Click 'Add to cart' on 'iPhone 12' (the cart flyout opens automatically).
+4. Click 'Checkout' in the cart flyout and wait for the shipping address form.
+5. Enter First Name 'Gana', Last Name 'Emad', Address '12 Nasr City Street', State/Province 'Cairo', and Postal Code '11765'.
+6. Click 'Submit' and wait for the confirmation screen.
+7. Click 'Continue Shopping'.","Username: demouser
+Password: testingisfun99
+Product: iPhone 12
+First Name: Gana
+Last Name: Emad
+Address: 12 Nasr City Street
+State/Province: Cairo
+Postal Code: 11768",The user is redirected to the main catalog page (https://bstackdemo.com/). The full product grid is displayed ('25 Product(s) found.') and the user is still logged in (username shown in the header).,BSTACK-14
+67,Manual,[TC_CHK_009] Navigate to Orders page with 'existing_orders_user' to verify history,"Module: Checkout Flow & Order History
+Role: Logged-in user (existing_orders_user)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) Demo account 'existing_orders_user' is available.",High,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'existing_orders_user' and password 'testingisfun99', then click 'Log In'.
+3. Click the 'Orders' link in the header.
+4. Check the orders list and the details of each order (items, price, date/order number).","Username: existing_orders_user
+Password: testingisfun99",The Orders page opens (URL contains /orders). The list of previous orders is displayed with the item details and prices for each order. The page is not empty and shows no errors.,BSTACK-14
+68,Manual,[TC_CHK_010] Submit shipping form with missing First Name only (field error check),"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",High,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Click 'Add to cart' on 'iPhone 12' (the cart flyout opens automatically).
+4. Click 'Checkout' in the cart flyout and wait for the shipping address form.
+5. Leave First Name empty.
+6. Enter Last Name 'Emad', Address '12 Nasr City Street', State/Province 'Cairo', and Postal Code '11765'.
+7. Click 'Submit'.","First Name: (empty)
+Last Name: Emad
+Address: 12 Nasr City Street
+State/Province: Cairo
+Postal Code: 11765",An error message is shown for First Name (e.g. 'First Name is required'). No error is shown for the filled fields. The form stays on the checkout page and the confirmation message does not appear.,BSTACK-14
+69,Manual,[TC_CHK_011] Submit shipping form with missing Address only (field error check),"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",High,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Click 'Add to cart' on 'iPhone 12' (the cart flyout opens automatically).
+4. Click 'Checkout' in the cart flyout and wait for the shipping address form.
+5. Enter First Name 'Gana' and Last Name 'Emad'.
+6. Leave Address empty.
+7. Enter State/Province 'Cairo' and Postal Code '11765'.
+8. Click 'Submit'.","First Name: Gana
+Last Name: Emad
+Address: (empty)
+State/Province: Cairo
+Postal Code: 11765",An error message is shown for Address (e.g. 'Address is required'). No error is shown for the filled fields. The form stays on the checkout page and the confirmation message does not appear.,BSTACK-14
+70,Manual,[TC_CHK_012] Boundary check: Submit shipping form with minimum 1-character values in all fields,"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",Medium,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Click 'Add to cart' on 'iPhone 12' (the cart flyout opens automatically).
+4. Click 'Checkout' in the cart flyout and wait for the shipping address form.
+5. Enter 1 character in each field: First Name 'G', Last Name 'E', Address 'A', State/Province 'C', Postal Code '1'.
+6. Click 'Submit'.","First Name: G
+Last Name: E
+Address: A
+State/Province: C
+Postal Code: 1",No validation error is shown because every mandatory field is filled. The order confirmation screen is displayed with the message 'Your Order has been successfully placed.',BSTACK-14
+71,Manual,[TC_CHK_013] Verify order history is updated after placing a new order,"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",High,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Click 'Orders' and note the current number of orders (if any).
+4. Click 'Add to cart' on 'iPhone 12' (the cart flyout opens automatically).
+5. Click 'Checkout' in the cart flyout and wait for the shipping address form.
+6. Enter First Name 'Gana', Last Name 'Emad', Address '12 Nasr City Street', State/Province 'Cairo', and Postal Code '11765'.
+7. Click 'Submit' and wait for the confirmation screen.
+8. Click 'Continue Shopping'.
+9. Click 'Orders' again and check the list.","Username: demouser
+Password: testingisfun99
+Product: iPhone 12
+First Name: Gana
+Last Name: Emad
+Address: 12 Nasr City Street
+State/Province: Cairo
+Postal Code: 11768",The Orders page lists the new order with the purchased item (iPhone 12) and the correct price. The number of orders increased by one compared with the first check.,BSTACK-14
+72,Manual,[TC_CHK_014] Verify 'Download order receipt' link on the confirmation screen,"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",Medium,"1. Open https://bstackdemo.com/ in Chrome.
+2. Click 'Sign In', select username 'demouser' and password 'testingisfun99', then click 'Log In'.
+3. Click 'Add to cart' on 'iPhone 12' (the cart flyout opens automatically).
+4. Click 'Checkout' in the cart flyout and wait for the shipping address form.
+5. Enter First Name 'Gana', Last Name 'Emad', Address '12 Nasr City Street', State/Province 'Cairo', and Postal Code '11765'.
+6. Click 'Submit' and wait for the confirmation screen.
+7. Click the 'Download order receipt' link.
+8. Open the downloaded file.","Username: demouser
+Password: testingisfun99
+Product: iPhone 12
+First Name: Gana
+Last Name: Emad
+Address: 12 Nasr City Street
+State/Province: Cairo
+Postal Code: 11769",A receipt file is downloaded without errors and opens correctly. It shows the order details of the placed order. The confirmation screen stays displayed.,BSTACK-14
+73,Manual,[TC_CHK_015] Submit shipping form with spaces only in all mandatory fields,"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",High,"1. Open https://bstackdemo.com/ in Chrome and log in as 'demouser'.
+2. Click 'Add to cart' on 'iPhone 12' and click 'Checkout'.
+3. Type spaces only ('   ') in First Name, Last Name, Address, State/Province, and Postal Code.
+4. Click 'Submit'.","First Name: ""   ""
+Last Name: ""   ""
+Address: ""   ""
+State/Province: ""   ""
+Postal Code: ""   ""","The form rejects spaces-only input, shows a required-field validation error, and does not place the order.",BSTACK-14
+74,Manual,[TC_CHK_016] Submit shipping form with invalid data formats (letters/symbols in Postal Code and numbers in Name),"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99). 
+4) Cart is empty (badge shows 0).",Medium,"1. Open https://bstackdemo.com/ in Chrome and log in as 'demouser'.
+2. Click 'Add to cart' on 'iPhone 12' and click 'Checkout'.
+3. Enter '12345' in First Name, '67890' in Last Name, '@@@@' in Address, '111' in State/Province, and 'ABC@#$' in Postal Code.
+4. Click 'Submit'.","First Name: 12345
+Last Name: 67890
+Address: @@@@
+State/Province: 111
+Postal Code: ABC@#$",The form validates input formats (letters only for Name/State and valid numbers for Postal Code) and shows an error message.,BSTACK-14
+75,Manual,[TC_CHK_017] Verify downloaded order receipt PDF contains customer shipping address details,"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99).",Medium,"1. Log in as 'demouser', add 'iPhone 12' to cart, and click 'Checkout'.
+2. Enter First Name 'Gana', Last Name 'Emad', Address '12 Nasr City Street', State/Province 'Cairo', and Postal Code '11765'.
+3. Click 'Submit' and click 'Download order receipt'.
+4. Open 'confirmation.pdf' and check for customer name and shipping address.","First Name: Gana
+Last Name: Emad
+Address: 12 Nasr City Street
+State/Province: Cairo
+Postal Code: 11765","The downloaded receipt PDF includes the customer name (Gana Emad) and shipping address (12 Nasr City Street, Cairo, 11765) along with the order items.",BSTACK-14
+76,Manual,[TC_CHK_018] Verify order delivery status for a newly placed order in Orders page,"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) https://bstackdemo.com/ is reachable. 
+3) User is logged in as 'demouser' (password: testingisfun99).",Low,"1. Log in as 'demouser', add 'iPhone 12' to cart, and complete checkout.
+2. Click 'Continue Shopping'.
+3. Immediately click 'Orders' in the top header and check the order status label on the new order.","Product: iPhone 12
+First Name: Gana, Last Name: Emad, Address: 12 Nasr City Street, State: Cairo, Postal Code: 11765",A newly placed order shows status 'Order Placed' or 'Processing' until it is shipped.,BSTACK-14
+77,Manual,[TC_CHK_019] Navigate directly to /checkout URL when cart is empty (0 items),"Module: Checkout Flow & Order History
+Role: Logged-in user (demouser)
+Pre-Condition: 1) Windows 10/11 with Google Chrome (latest). 
+2) User is logged in as 'demouser' (password: testingisfun99). 
+3) Cart is empty (badge shows 0).",High,"1. Log in as 'demouser' and make sure the cart badge shows 0.
+2. Type https://bstackdemo.com/checkout directly in the browser address bar and press Enter.
+3. Fill the shipping fields and click 'Submit'.","URL: https://bstackdemo.com/checkout
+Cart: 0 items ($0.00)",The website blocks access to /checkout when the cart is empty and redirects the user back to the home catalog.,BSTACK-14
+78,Manual,[TC_E2E_001] Golden Path: Complete guest navigation to authenticated order placement,"Module: E2E Integration & Cross-Browser
+Role: Guest User
+Pre-Condition: Application accessible at https://bstackdemo.com/; valid user account available.",Highest,"1. Navigate to https://bstackdemo.com/.
+2. Click 'Sign In' in top header.
+3. Select 'demouser' and 'testingisfun99', then click 'Log In'.
+4. Select 'Apple' vendor filter on left panel.
+5. Click 'Add to cart' on 'iPhone 12'.
+6. Verify cart flyout opens with item count = 1.
+7. Click 'Checkout' button.
+8. Enter Shipping Details (First Name, Last Name, Address, State, Postal Code).
+9. Click 'Submit' to place order.
+10. Verify order confirmation modal.
+11. Click 'Continue Shopping' and verify cart resets to 0.","User: demouser / testingisfun99
+Filter: Apple
+Product: iPhone 12 ($799.00)
+Address: Ahmed Hossam, 123 Tech Street, Cairo, 11511","1. User logged in successfully with username displayed.
+2. Product filtered and added to cart.
+3. Cart flyout opens and subtotal matches product price.
+4. Shipping form accepts valid input.
+5. Order confirmation modal displays 'Your Order has been successfully placed.'.
+6. Cart badge clears to 0 upon returning to store.",BSTACK-15
+79,Manual,[TC_E2E_002] Multi-Item Cart Accumulation & Quantity Manipulation E2E Flow,"Module: E2E Integration & Cross-Browser
+Role: demouser
+Pre-Condition: Browser opened at home page; user logged in as 'demouser'.",Highest,"1. Filter catalog by 'Samsung' and click 'Add to cart' on 'Galaxy S20'.
+2. Filter catalog by 'Google' and click 'Add to cart' on 'Pixel 4'.
+3. In slide-in cart, click '+' icon on 'Galaxy S20' (Qty becomes 2).
+4. Verify live cart badge counter updates to 3.
+5. Verify Subtotal = (Galaxy S20 Price * 2) + (Pixel 4 Price * 1).
+6. Click 'Checkout'.
+7. Fill shipping address and submit order.
+8. Verify order confirmation displays summary of 2 line items (total 3 units).","User: demouser / testingisfun99
+Products: Galaxy S20 (Qty 2), Pixel 4 (Qty 1)
+Shipping Form: Valid dummy address","1. Items from multiple vendors accumulate in cart without conflicts.
+2. Subtotal recalculates instantly upon quantity increment.
+3. Live cart badge displays '3'.
+4. Checkout completes successfully with accurate total amount charged.",BSTACK-15
+80,Manual,[TC_E2E_003] Cross-Browser Functional Verification: Google Chrome v130+,"Module: E2E Integration & Cross-Browser
+Role: demouser
+Pre-Condition: Google Chrome installed; cache and cookies cleared.",High,"1. Launch Chrome and navigate to https://bstackdemo.com/.
+2. Verify layout rendering, vendor sidebar, and 25 product cards.
+3. Execute sorting: 'Price: Low to High' and verify ascending order.
+4. Open Sign In modal and verify custom dropdown interaction.
+5. Add item to cart, verify slide-in animation and overlay.
+6. Proceed to Checkout and verify shipping form rendering.","Browser: Chrome 130.0 (Official Build) 64-bit
+User: demouser","No UI visual regressions, layout shifts, or JavaScript console errors. Sticky header and modals render cleanly.",BSTACK-15
+81,Manual,[TC_E2E_004] Cross-Browser Functional Verification: Microsoft Edge (Chromium),"Module: E2E Integration & Cross-Browser
+Role: demouser
+Pre-Condition: Microsoft Edge installed; default security settings.",High,"1. Launch Edge and navigate to https://bstackdemo.com/.
+2. Inspect font rendering, vendor filter checkboxes, and price tags.
+3. Log in with 'demouser'.
+4. Add product to cart, adjust quantity, and proceed to checkout.
+5. Verify form field validation highlighting on empty submit.
+6. Complete order and check local storage / session retention.","Browser: Microsoft Edge 130.0 (Chromium)
+User: demouser / testingisfun99","Identical functional behavior to Chrome baseline. Dropdowns, animations, and form validations operate without delay or CSS defects.",BSTACK-15
+82,Manual,[TC_E2E_005] Cross-Browser Functional Verification: Brave Browser (Shields Active),"Module: E2E Integration & Cross-Browser
+Role: demouser
+Pre-Condition: Brave Browser installed; Brave Shields UP (Standard blocking).",High,"1. Open https://bstackdemo.com/ in Brave with Shields ON.
+2. Verify product images, icons, and fonts load without blocking.
+3. Log in using 'demouser' and verify cookie/session persistence.
+4. Toggle favorite heart icon on 2 products.
+5. Navigate to 'Favourites' tab and verify saved items display.
+6. Add item to cart and complete checkout flow.","Browser: Brave v1.71 (Chromium 130)
+Shields: Standard Trackers & Ads Blocked","Brave Shields do not block functional scripts, images, or session cookies. Favorites toggle and checkout flow execute completely.",BSTACK-15
+83,Manual,[TC_E2E_006] Cross-Browser Functional Verification: Mozilla Firefox (Gecko Engine),"Module: E2E Integration & Cross-Browser
+Role: demouser
+Pre-Condition: Mozilla Firefox installed; fresh profile.",High,"1. Launch Firefox and navigate to https://bstackdemo.com/.
+2. Verify Gecko engine rendering of product cards, images, and buttons.
+3. Select multiple vendor filters (Apple + OnePlus) simultaneously.
+4. Verify dynamic product counter updates accurately.
+5. Select 'Highest to Lowest' price sort.
+6. Add highest priced product to cart and verify slide-in cart scrollbar behavior.
+7. Complete checkout flow and verify confirmation modal rendering.","Browser: Mozilla Firefox 132.0 (64-bit, Gecko)
+Filters: Apple, OnePlus","Non-Chromium Gecko rendering engine displays catalog, custom scrollbars, and modals properly without layout distortion or script hangs.",BSTACK-15
+84,Manual,[TC_E2E_007] Order History Persistence Verification for Predefined Persona,"Module: E2E Integration & Cross-Browser
+Role: existing_orders_user / testingisfun99
+Pre-Condition: Predefined persona 'existing_orders_user' exists in system.",High,"1. Navigate to https://bstackdemo.com/ and click 'Sign In'.
+2. Select username 'existing_orders_user' and password 'testingisfun99'.
+3. Click 'Orders' in top header.
+4. Verify existing order history list is retrieved and displayed.
+5. Inspect past order cards for order ID, product thumbnails, and prices.
+6. Click store logo to return to catalog, add an item, and place a new order.
+7. Return to 'Orders' page and verify newly placed order appears at top of history.","User: existing_orders_user / testingisfun99
+Target Page: /orders",Past order history loads correctly with line items. Placing a new order increments order history and updates order listing dynamically.,BSTACK-15
+85,Manual,[TC_E2E_008] Session State Resilience & Cart Persistence across Reload & Route Navigation,"Module: E2E Integration & Cross-Browser
+Role: demouser / testingisfun99
+Pre-Condition: User authenticated as 'demouser'; 2 items added to cart.",High,"1. Log in as 'demouser' and add 2 products to cart.
+2. Close slide-in cart and refresh page (Hard Refresh / F5).
+3. Verify user remains logged in (username still visible in header).
+4. Click cart icon and verify both items and subtotal persist intact.
+5. Navigate to 'Favourites' page and return to Home.
+6. Verify cart badge counter remains '2'.
+7. Click 'Logout', re-open cart, and verify guest cart behavior.","User: demouser / testingisfun99
+Actions: Page reload (F5), route navigation, logout",User session and cart contents survive browser refreshes and inter-page navigation without state loss. Logging out clears sensitive session state cleanly.,BSTACK-15
+86,Manual,[TC_E2E_009] Offers Page Geolocation Permission & Regional Offers Check,"Module: E2E Integration & Cross-Browser
+Role: demouser / testingisfun99
+Pre-Condition: User logged in as demouser; browser location permission set to Ask/Allow.",Medium,"1. Log in as 'demouser'.
+2. Click 'Offers' in the top header.
+3. Click 'Allow' on the browser location popup.
+4. Check the message or offers displayed on the page.","User: demouser / testingisfun99
+Page: /offers
+Browser Location: Allow",Browser requests location access and displays available offers or the city availability message without errors.,BSTACK-15
+87,Manual,[TC_E2E_010] Guest Add to Favourites Redirect & Post-Login Item Retention,"Module: E2E Integration & Cross-Browser
+Role: Guest User
+Pre-Condition: Browser opened at home page as Guest (not logged in).",Medium,"1. Open https://bstackdemo.com/ while logged out.
+2. Click the heart (Favourite) icon on 'iPhone 12'.
+3. Verify page redirects to /signin.
+4. Log in with 'demouser' and 'testingisfun99'.
+5. Check 'iPhone 12' heart icon and open 'Favourites' tab.","User: demouser / testingisfun99
+Product: iPhone 12","After logging in, the user is returned to the store and iPhone 12 is automatically added to Favourites.",BSTACK-15
+88,Manual,[TC_E2E_011] Multi-Account Session Isolation: Cart State Check When Switching Users,"Module: E2E Integration & Cross-Browser
+Role: demouser, fav_user
+Pre-Condition: Browser opened at home page; demouser and fav_user accounts available.",High,"1. Log in as 'demouser'.
+2. Add 'iPhone 12' to the cart (cart badge shows 1).
+3. Click 'Logout' in the top header.
+4. Click 'Sign In' and log in as 'fav_user'.
+5. Check the cart badge counter and open the cart drawer.","User 1: demouser / testingisfun99
+User 2: fav_user / testingisfun99
+Product: iPhone 12",Each user account has a separate cart; logging in as fav_user should show an empty cart (0 items).,BSTACK-15

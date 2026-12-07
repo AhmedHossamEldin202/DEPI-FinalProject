@@ -1,0 +1,33 @@
+Issue Type,Summary,Description,Priority,Environment,Labels
+Bug,[BUG_API_001] [Products API] GET /products/9999 returns 200 OK with empty body instead of 404 Not Found,"*Bug ID:* BUG_API_001
+*Related Test Case:* API_PROD_003
+*Endpoint / Method:* Products — GET {{baseUrl}}/products/9999
+*Severity:* Minor
+*Reported By:* Ahmed Hossam Eldin
+
+*Steps to Reproduce:*
+1. Open Postman and select FakeStore_Env.
+2. Create a GET request to {{baseUrl}}/products/9999.
+3. Click Send and inspect the HTTP Status Code and Response Body.
+
+*Expected Result:*
+API should return HTTP 404 Not Found with a structured JSON error message (e.g., {""error"": ""Product not found""})
+
+*Actual Result:*
+API returned HTTP 200 OK with an empty response body ("""")",Medium,Postman Desktop / FakeStore API (https://fakestoreapi.com),"Sprint3,API_Testing,Minor_Severity"
+Bug,[BUG_API_002] [Users API] GET /users/9999 returns 200 OK with null body instead of 404 Not Found,"*Bug ID:* BUG_API_002
+*Related Test Case:* API_USER_003
+*Endpoint / Method:* Users — GET {{baseUrl}}/users/9999
+*Severity:* Minor
+*Reported By:* Gana Emad
+
+*Steps to Reproduce:*
+1. Open Postman and select FakeStore_Env.
+2. Create a GET request to {{baseUrl}}/users/9999.
+3. Click Send and inspect the HTTP Status Code and Response Body.
+
+*Expected Result:*
+API should return HTTP 404 Not Found with a structured JSON error message (e.g., {""error"": ""User not found""})
+
+*Actual Result:*
+API returned HTTP 200 OK with a null response body (null)",Medium,Postman Desktop / FakeStore API (https://fakestoreapi.com),"Sprint3,API_Testing,Minor_Severity"

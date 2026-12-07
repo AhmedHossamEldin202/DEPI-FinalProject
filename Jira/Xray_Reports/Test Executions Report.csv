@@ -1,0 +1,4 @@
+﻿Key;Summary;Fix versions;Test Environment;Test Count;Defects;Passed;To Do;Executing;Failed
+BSTACK-162;Sprint 4 - UI Automation Execution;;;56;0;56;0;0;0
+BSTACK-154;Sprint 3 - API Testing Execution;;;32;0;30;0;0;2
+BSTACK-104;Sprint 2 - Manual Testing Execution;;;88;0;74;0;0;14

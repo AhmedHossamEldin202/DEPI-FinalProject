@@ -1,0 +1,517 @@
+TCID,Test Type,Summary,Description,Priority,Action,Data,Expected Result,"Link ""Tests"""
+1,Manual,[API_AUTH_001] Verify user login with valid credentials returns authentication token,"Module: Authentication (API_AUTH)
+Type: API - Functional
+Role: Registered User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Highest,"1. Open Postman and select 'FakeStore_Env'.
+2. Create a POST request to {{baseUrl}}/auth/login.
+3. Set Header Content-Type to application/json.
+4. Enter valid username & password in raw JSON body.
+5. Click Send and inspect response status, time, and body.","Method: POST
+URL: {{baseUrl}}/auth/login
+Header: Content-Type: application/json
+Body:
+{
+  ""username"": ""mor_2314"",
+  ""password"": ""83r5^_""
+}","1. HTTP Status Code is 200 OK (or 201 Created).
+2. Response body is valid JSON containing a non-empty 'token' string.
+3. Response time is < 2000 ms.",BSTACK-119
+2,Manual,[API_AUTH_002] Verify login fails with valid username and invalid password,"Module: Authentication (API_AUTH)
+Type: API - Negative
+Role: Registered User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Highest,"1. Open Postman and select 'FakeStore_Env'.
+2. Create a POST request to {{baseUrl}}/auth/login.
+3. Enter valid username with an incorrect password in JSON body.
+4. Click Send and verify response.","Method: POST
+URL: {{baseUrl}}/auth/login
+Header: Content-Type: application/json
+Body:
+{
+  ""username"": ""mor_2314"",
+  ""password"": ""wrong_password_123""
+}","1. HTTP Status Code is 401 Unauthorized.
+2. Response body returns error message 'username or password is incorrect'.
+3. No 'token' field is returned.",BSTACK-119
+3,Manual,[API_AUTH_003] Verify login fails with non-existent username,"Module: Authentication (API_AUTH)
+Type: API - Negative
+Role: Unregistered User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",High,"1. Create a POST request to {{baseUrl}}/auth/login.
+2. Enter a non-existent username in the JSON body.
+3. Click Send and check status code and response message.","Method: POST
+URL: {{baseUrl}}/auth/login
+Header: Content-Type: application/json
+Body:
+{
+  ""username"": ""non_existent_user_99"",
+  ""password"": ""83r5^_""
+}","1. HTTP Status Code is 401 Unauthorized.
+2. Error message indicates invalid credentials.
+3. No authentication token is generated.",BSTACK-119
+4,Manual,[API_AUTH_004] Verify login fails when username and password fields are missing (empty body),"Module: Authentication (API_AUTH)
+Type: API - Negative
+Role: Guest User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",High,"1. Create a POST request to {{baseUrl}}/auth/login.
+2. Send an empty JSON object {} in the request body.
+3. Click Send and inspect response.","Method: POST
+URL: {{baseUrl}}/auth/login
+Header: Content-Type: application/json
+Body:
+{}","1. HTTP Status Code is 400 Bad Request.
+2. Error message states 'username and password are not provided in JSON format'.
+3. No token is returned.",BSTACK-119
+5,Manual,[API_AUTH_005] Verify login endpoint rejects unsupported HTTP method (GET),"Module: Authentication (API_AUTH)
+Type: API - Negative
+Role: Guest User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Medium,"1. Create a GET request to {{baseUrl}}/auth/login.
+2. Leave request body empty.
+3. Click Send and check the HTTP status code.","Method: GET
+URL: {{baseUrl}}/auth/login
+Body: None","1. Request is rejected with HTTP Status Code 404 Not Found or 405 Method Not Allowed.
+2. No token is generated.",BSTACK-119
+6,Manual,[API_PROD_001] Verify GET all products returns full catalog list with valid JSON schema,"Module: Products (API_PROD)
+Type: API - Functional
+Role: Guest User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Highest,"1. Create a GET request to {{baseUrl}}/products.
+2. Click Send.
+3. Verify HTTP status code, array length, and keys of each product object.","Method: GET
+URL: {{baseUrl}}/products
+Body: None","1. HTTP Status Code is 200 OK.
+2. Response is a JSON array containing 20 product objects.
+3. Each object contains: id (number), title (string), price (number), description (string), category (string), image (URL string), rating (object with rate & count).",BSTACK-121
+7,Manual,[API_PROD_002] Verify GET single product by valid ID returns matching product details,"Module: Products (API_PROD)
+Type: API - Functional
+Role: Guest User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Highest,"1. Create a GET request to {{baseUrl}}/products/1.
+2. Click Send.
+3. Validate response status and JSON fields.","Method: GET
+URL: {{baseUrl}}/products/1
+Path Param: id = 1","1. HTTP Status Code is 200 OK.
+2. Response is a single JSON object with id = 1.
+3. Title, price, category, description, and image are non-empty and match expected data types.",BSTACK-121
+8,Manual,[API_PROD_003] Verify GET single product with non-existent ID handles missing resource,"Module: Products (API_PROD)
+Type: API - Negative
+Role: Guest User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",High,"1. Create a GET request to {{baseUrl}}/products/9999.
+2. Click Send.
+3. Observe HTTP status code and response body.","Method: GET
+URL: {{baseUrl}}/products/9999
+Path Param: id = 9999","1. No product object is returned (body is empty/null).
+2. Note: Fake Store API returns 200 OK with empty body (log observation/bug if strict 404 is expected per REST standards).",BSTACK-121
+9,Manual,[API_PROD_004] Verify GET products with 'limit' query parameter restricts result count,"Module: Products (API_PROD)
+Type: API - Functional
+Role: Guest User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",High,"1. Create a GET request to {{baseUrl}}/products.
+2. Add Query Parameter limit = 5.
+3. Click Send and count returned items.","Method: GET
+URL: {{baseUrl}}/products?limit=5
+Query Param: limit = 5","1. HTTP Status Code is 200 OK.
+2. Response array contains exactly 5 product objects.
+3. Each object follows the standard product schema.",BSTACK-121
+10,Manual,[API_PROD_005] Verify GET products with 'sort=desc' returns products in descending ID order,"Module: Products (API_PROD)
+Type: API - Functional
+Role: Guest User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",High,"1. Create a GET request to {{baseUrl}}/products.
+2. Add Query Parameter sort = desc.
+3. Click Send and verify the order of 'id' values.","Method: GET
+URL: {{baseUrl}}/products?sort=desc
+Query Param: sort = desc","1. HTTP Status Code is 200 OK.
+2. Products are sorted in descending order by ID (first item id > last item id, e.g., 20 down to 1).",BSTACK-121
+11,Manual,[API_PROD_006] Verify GET all product categories returns list of available categories,"Module: Products (API_PROD)
+Type: API - Functional
+Role: Guest User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Highest,"1. Create a GET request to {{baseUrl}}/products/categories.
+2. Click Send.
+3. Inspect the returned array of category strings.","Method: GET
+URL: {{baseUrl}}/products/categories
+Body: None","1. HTTP Status Code is 200 OK.
+2. Response is a JSON array of 4 strings: ['electronics', 'jewelery', ""men's clothing"", ""women's clothing""].",BSTACK-121
+12,Manual,[API_PROD_007] Verify GET products filtered by a valid category ('jewelery'),"Module: Products (API_PROD)
+Type: API - Functional
+Role: Guest User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",High,"1. Create a GET request to {{baseUrl}}/products/category/jewelery.
+2. Click Send.
+3. Verify that every product in the array belongs to 'jewelery'.","Method: GET
+URL: {{baseUrl}}/products/category/jewelery
+Path Param: category = jewelery","1. HTTP Status Code is 200 OK.
+2. Response array is non-empty.
+3. Every item has category === 'jewelery'.",BSTACK-121
+13,Manual,[API_PROD_008] Verify GET products filtered by a non-existent category returns empty list,"Module: Products (API_PROD)
+Type: API - Negative
+Role: Guest User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Medium,"1. Create a GET request to {{baseUrl}}/products/category/invalid_category.
+2. Click Send.
+3. Check status code and response body.","Method: GET
+URL: {{baseUrl}}/products/category/invalid_category
+Path Param: category = invalid_category","1. HTTP Status Code is 200 OK.
+2. Response body is an empty JSON array [].",BSTACK-121
+14,Manual,[API_PROD_009] Verify POST create a new product returns generated product ID and payload,"Module: Products (API_PROD)
+Type: API - Functional
+Role: Admin / Authenticated User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.
+4) Note: Fake Store API is a mock service; POST/PUT/DELETE simulate success without persisting DB changes.",Highest,"1. Create a POST request to {{baseUrl}}/products.
+2. Set Content-Type to application/json.
+3. Paste valid product JSON into Body.
+4. Click Send and verify response.","Method: POST
+URL: {{baseUrl}}/products
+Header: Content-Type: application/json
+Body:
+{
+  ""title"": ""Test Mechanical Keyboard"",
+  ""price"": 79.99,
+  ""description"": ""RGB Wireless Mechanical Keyboard"",
+  ""image"": ""https://i.pravatar.cc"",
+  ""category"": ""electronics""
+}","1. HTTP Status Code is 200 OK or 201 Created.
+2. Response JSON includes a newly generated numeric 'id' (e.g., 21) and echoes submitted title, price, description, image, and category.",BSTACK-121
+15,Manual,[API_PROD_010] Verify PUT full update of an existing product returns updated details,"Module: Products (API_PROD)
+Type: API - Functional
+Role: Admin / Authenticated User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.
+4) Note: Fake Store API is a mock service; POST/PUT/DELETE simulate success without persisting DB changes.",Highest,"1. Create a PUT request to {{baseUrl}}/products/7.
+2. Enter full updated product JSON in Body.
+3. Click Send and verify response fields.","Method: PUT
+URL: {{baseUrl}}/products/7
+Header: Content-Type: application/json
+Body:
+{
+  ""title"": ""Updated Gold Ring"",
+  ""price"": 199.50,
+  ""description"": ""Updated description text"",
+  ""image"": ""https://i.pravatar.cc"",
+  ""category"": ""jewelery""
+}","1. HTTP Status Code is 200 OK.
+2. Response JSON contains id = 7 along with the updated title, price, description, image, and category.",BSTACK-121
+16,Manual,[API_PROD_011] Verify PATCH partial update of an existing product updates specified fields,"Module: Products (API_PROD)
+Type: API - Functional
+Role: Admin / Authenticated User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.
+4) Note: Fake Store API is a mock service; POST/PUT/DELETE simulate success without persisting DB changes.",High,"1. Create a PATCH request to {{baseUrl}}/products/7.
+2. Provide only 'title' and 'price' in JSON Body.
+3. Click Send and inspect response.","Method: PATCH
+URL: {{baseUrl}}/products/7
+Header: Content-Type: application/json
+Body:
+{
+  ""title"": ""Patched Product Title"",
+  ""price"": 149.99
+}","1. HTTP Status Code is 200 OK.
+2. Response JSON reflects the updated title and price for id = 7.",BSTACK-121
+17,Manual,[API_PROD_012] Verify DELETE removes a product by valid ID,"Module: Products (API_PROD)
+Type: API - Functional
+Role: Admin / Authenticated User
+Created By: Ahmed Hossam Eldin
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.
+4) Note: Fake Store API is a mock service; POST/PUT/DELETE simulate success without persisting DB changes.",Highest,"1. Create a DELETE request to {{baseUrl}}/products/6.
+2. Click Send.
+3. Verify HTTP status code and returned payload.","Method: DELETE
+URL: {{baseUrl}}/products/6
+Path Param: id = 6","1. HTTP Status Code is 200 OK.
+2. Response JSON returns the deleted product object with id = 6.",BSTACK-121
+18,Manual,[API_CART_001] Verify GET all carts returns list of carts with valid schema,"Module: Carts (API_CART)
+Type: API - Functional
+Role: Authenticated User
+Created By: Wafik Adel
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Highest,"1. Create a GET request to {{baseUrl}}/carts.
+2. Click Send.
+3. Verify status code and structure of cart items.","Method: GET
+URL: {{baseUrl}}/carts
+Body: None","1. HTTP Status Code is 200 OK.
+2. Response is a non-empty JSON array.
+3. Each cart object contains: id (number), userId (number), date (ISO string), and products (array of {productId, quantity}).",BSTACK-120
+19,Manual,[API_CART_002] Verify GET single cart by valid ID returns matching cart and items,"Module: Carts (API_CART)
+Type: API - Functional
+Role: Authenticated User
+Created By: Wafik Adel
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Highest,"1. Create a GET request to {{baseUrl}}/carts/5.
+2. Click Send.
+3. Inspect id, userId, date, and products array.","Method: GET
+URL: {{baseUrl}}/carts/5
+Path Param: id = 5","1. HTTP Status Code is 200 OK.
+2. Response JSON has id = 5.
+3. 'products' is an array where each item has numeric productId and quantity > 0.",BSTACK-120
+20,Manual,[API_CART_003] Verify GET carts with 'limit' and 'sort=desc' query parameters,"Module: Carts (API_CART)
+Type: API - Functional
+Role: Authenticated User
+Created By: Wafik Adel
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",High,"1. Create a GET request to {{baseUrl}}/carts.
+2. Add Query Parameters limit=3 and sort=desc.
+3. Click Send and check count and ordering.","Method: GET
+URL: {{baseUrl}}/carts?limit=3&sort=desc
+Query Params: limit=3, sort=desc","1. HTTP Status Code is 200 OK.
+2. Response array contains exactly 3 carts.
+3. Cart IDs are sorted in descending order.",BSTACK-120
+21,Manual,[API_CART_004] Verify GET carts filtered by date range (startdate & enddate),"Module: Carts (API_CART)
+Type: API - Functional
+Role: Authenticated User
+Created By: Wafik Adel
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",High,"1. Create a GET request to {{baseUrl}}/carts.
+2. Add Query Params startdate=2019-12-10 and enddate=2020-10-10.
+3. Click Send and verify date values of all returned carts.","Method: GET
+URL: {{baseUrl}}/carts?startdate=2019-12-10&enddate=2020-10-10
+Query Params: startdate=2019-12-10, enddate=2020-10-10","1. HTTP Status Code is 200 OK.
+2. All returned carts have 'date' values falling between 2019-12-10 and 2020-10-10.",BSTACK-120
+22,Manual,[API_CART_005] Verify GET carts for a specific user ID returns only that user's carts,"Module: Carts (API_CART)
+Type: API - Functional
+Role: Authenticated User
+Created By: Wafik Adel
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Highest,"1. Create a GET request to {{baseUrl}}/carts/user/2.
+2. Click Send.
+3. Check the 'userId' field of every returned cart object.","Method: GET
+URL: {{baseUrl}}/carts/user/2
+Path Param: userId = 2","1. HTTP Status Code is 200 OK.
+2. Response is a JSON array.
+3. Every cart in the array has userId === 2.",BSTACK-120
+23,Manual,[API_CART_006] Verify POST create a new cart returns generated cart ID and item payload,"Module: Carts (API_CART)
+Type: API - Functional
+Role: Authenticated User
+Created By: Wafik Adel
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.
+4) Note: Fake Store API is a mock service; POST/PUT/DELETE simulate success without persisting DB changes.",Highest,"1. Create a POST request to {{baseUrl}}/carts.
+2. Set Content-Type to application/json and enter valid cart JSON body.
+3. Click Send and inspect response.","Method: POST
+URL: {{baseUrl}}/carts
+Header: Content-Type: application/json
+Body:
+{
+  ""userId"": 5,
+  ""date"": ""2026-11-22"",
+  ""products"": [
+    {""productId"": 5, ""quantity"": 1},
+    {""productId"": 1, ""quantity"": 3}
+  ]
+}","1. HTTP Status Code is 200 OK or 201 Created.
+2. Response JSON contains a newly generated 'id' along with userId = 5 and the submitted products array.",BSTACK-120
+24,Manual,[API_CART_007] Verify PUT update an existing cart modifies products and quantities,"Module: Carts (API_CART)
+Type: API - Functional
+Role: Authenticated User
+Created By: Wafik Adel
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.
+4) Note: Fake Store API is a mock service; POST/PUT/DELETE simulate success without persisting DB changes.",High,"1. Create a PUT request to {{baseUrl}}/carts/7.
+2. Enter updated cart JSON in Body.
+3. Click Send and verify updated payload.","Method: PUT
+URL: {{baseUrl}}/carts/7
+Header: Content-Type: application/json
+Body:
+{
+  ""userId"": 3,
+  ""date"": ""2026-11-22"",
+  ""products"": [
+    {""productId"": 1, ""quantity"": 5}
+  ]
+}","1. HTTP Status Code is 200 OK.
+2. Response JSON returns id = 7 with updated userId, date, and products array.",BSTACK-120
+25,Manual,[API_CART_008] Verify DELETE removes a cart by valid ID,"Module: Carts (API_CART)
+Type: API - Functional
+Role: Authenticated User
+Created By: Wafik Adel
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.
+4) Note: Fake Store API is a mock service; POST/PUT/DELETE simulate success without persisting DB changes.",High,"1. Create a DELETE request to {{baseUrl}}/carts/6.
+2. Click Send.
+3. Check response status and body.","Method: DELETE
+URL: {{baseUrl}}/carts/6
+Path Param: id = 6","1. HTTP Status Code is 200 OK.
+2. Response returns the deleted cart object with id = 6.",BSTACK-120
+26,Manual,[API_USER_001] Verify GET all users returns full user list with valid nested JSON schema,"Module: Users (API_USER)
+Type: API - Functional
+Role: Admin
+Created By: Gana Emad
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Highest,"1. Create a GET request to {{baseUrl}}/users.
+2. Click Send.
+3. Validate array structure and nested objects (name, address, geolocation).","Method: GET
+URL: {{baseUrl}}/users
+Body: None","1. HTTP Status Code is 200 OK.
+2. Response is a JSON array of 10 users.
+3. Each user has id, email, username, password, name {firstname, lastname}, address {city, street, number, zipcode, geolocation {lat, long}}, and phone.",BSTACK-119
+27,Manual,[API_USER_002] Verify GET single user by valid ID returns complete user profile,"Module: Users (API_USER)
+Type: API - Functional
+Role: Admin
+Created By: Gana Emad
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Highest,"1. Create a GET request to {{baseUrl}}/users/1.
+2. Click Send.
+3. Verify all user fields and data types.","Method: GET
+URL: {{baseUrl}}/users/1
+Path Param: id = 1","1. HTTP Status Code is 200 OK.
+2. Response JSON has id = 1.
+3. Email contains '@', username is non-empty, and nested name/address objects exist.",BSTACK-119
+28,Manual,[API_USER_003] Verify GET single user with non-existent ID handles missing user,"Module: Users (API_USER)
+Type: API - Negative
+Role: Admin
+Created By: Gana Emad
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",High,"1. Create a GET request to {{baseUrl}}/users/9999.
+2. Click Send.
+3. Inspect status code and body.","Method: GET
+URL: {{baseUrl}}/users/9999
+Path Param: id = 9999","1. No user object is returned (body is null/empty).
+2. Note: Fake Store API returns 200 OK with null body (document if strict 404 is expected).",BSTACK-119
+29,Manual,[API_USER_004] Verify GET users with 'limit' and 'sort=desc' query parameters,"Module: Users (API_USER)
+Type: API - Functional
+Role: Admin
+Created By: Gana Emad
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.",Medium,"1. Create a GET request to {{baseUrl}}/users.
+2. Add Query Parameters limit=3 and sort=desc.
+3. Click Send and inspect response.","Method: GET
+URL: {{baseUrl}}/users?limit=3&sort=desc
+Query Params: limit=3, sort=desc","1. HTTP Status Code is 200 OK.
+2. Response array contains exactly 3 user objects sorted in descending order by ID.",BSTACK-119
+30,Manual,[API_USER_005] Verify POST create a new user returns generated user ID,"Module: Users (API_USER)
+Type: API - Functional
+Role: Admin
+Created By: Gana Emad
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.
+4) Note: Fake Store API is a mock service; POST/PUT/DELETE simulate success without persisting DB changes.",Highest,"1. Create a POST request to {{baseUrl}}/users.
+2. Set Content-Type to application/json and enter valid user JSON.
+3. Click Send and check response.","Method: POST
+URL: {{baseUrl}}/users
+Header: Content-Type: application/json
+Body:
+{
+  ""email"": ""qa.tester@depi.com"",
+  ""username"": ""qa_tester_01"",
+  ""password"": ""StrongPass123!"",
+  ""name"": {""firstname"": ""Ahmed"", ""lastname"": ""Hossam""},
+  ""address"": {""city"": ""Cairo"", ""street"": ""Nile St"", ""number"": 10, ""zipcode"": ""13621"", ""geolocation"": {""lat"": ""30.0444"", ""long"": ""31.2357""}},
+  ""phone"": ""+201000000000""
+}","1. HTTP Status Code is 200 OK or 201 Created.
+2. Response JSON contains a newly generated numeric 'id'.",BSTACK-119
+31,Manual,[API_USER_006] Verify PUT update an existing user modifies user profile fields,"Module: Users (API_USER)
+Type: API - Functional
+Role: Admin
+Created By: Gana Emad
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.
+4) Note: Fake Store API is a mock service; POST/PUT/DELETE simulate success without persisting DB changes.",High,"1. Create a PUT request to {{baseUrl}}/users/7.
+2. Enter updated user JSON in Body.
+3. Click Send and verify response.","Method: PUT
+URL: {{baseUrl}}/users/7
+Header: Content-Type: application/json
+Body:
+{
+  ""email"": ""updated.user@depi.com"",
+  ""username"": ""updated_user7"",
+  ""password"": ""NewPass456!"",
+  ""name"": {""firstname"": ""Yossef"", ""lastname"": ""Ayman""},
+  ""phone"": ""+201111111111""
+}","1. HTTP Status Code is 200 OK.
+2. Response JSON reflects updated email, username, name, and phone.",BSTACK-119
+32,Manual,[API_USER_007] Verify DELETE removes a user by valid ID,"Module: Users (API_USER)
+Type: API - Functional
+Role: Admin
+Created By: Gana Emad
+Pre-Condition:
+1) Postman Desktop is installed.
+2) Environment 'FakeStore_Env' is active with {{baseUrl}} = https://fakestoreapi.com.
+3) Internet connection is available.
+4) Note: Fake Store API is a mock service; POST/PUT/DELETE simulate success without persisting DB changes.",High,"1. Create a DELETE request to {{baseUrl}}/users/6.
+2. Click Send.
+3. Inspect response status and body.","Method: DELETE
+URL: {{baseUrl}}/users/6
+Path Param: id = 6","1. HTTP Status Code is 200 OK.
+2. Response JSON returns the deleted user object with id = 6.",BSTACK-119
