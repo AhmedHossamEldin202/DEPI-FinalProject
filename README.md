@@ -9,8 +9,11 @@
 [![Newman CLI](https://img.shields.io/badge/Newman-CLI_Runner-FF6C37?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/newman)
 [![Jira & Xray](https://img.shields.io/badge/Jira_%26_Xray-Test_Management-0052CC?style=for-the-badge&logo=jira&logoColor=white)](https://www.atlassian.com/software/jira)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AhmedHossamEldin202/DEPI-FinalProject)
+[![Google Drive](https://img.shields.io/badge/Google_Drive-Project_Archive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/12Nj-HkpWolq6-1CPhiB_-ApLim4x_VYr?usp=sharing)
 
 An enterprise-grade Quality Assurance and Automation Testing ecosystem engineered for the **Digital Egypt Pioneers Initiative (DEPI)** Graduation Project. This repository implements an end-to-end quality validation lifecycle across Desktop Web UI and RESTful API architectures, combining **Page Object Model (POM)** automation, **Manual Functional Test Design**, **REST API Contract Testing**, and **Jira & Xray Agile Test Management**.
+
+> 📂 **Complete Deliverables & Demo Archive (Google Drive):** [Access Documentation, Excel Sheets, Reports & Video Demos](https://drive.google.com/drive/folders/12Nj-HkpWolq6-1CPhiB_-ApLim4x_VYr?usp=sharing)
 
 ---
 
@@ -18,21 +21,21 @@ An enterprise-grade Quality Assurance and Automation Testing ecosystem engineere
 
 This project defines, executes, and automates a multi-tier Quality Assurance strategy for two dedicated Systems Under Test (SUTs) across four Agile sprints:
 
-* **End-to-End Desktop Web UI Validation:** Executing **88 manual functional test cases** across 4 browsers and automating **57 regression test methods** against the [BrowserStack Demo Store](https://bstackdemo.com/) using Java, Selenium WebDriver, TestNG, and POM.
+* **End-to-End Desktop Web UI Validation:** Executing **88 manual functional test cases** across 4 browsers and automating **59 regression `@Test` methods** (`56` linked Xray test cases) against the [BrowserStack Demo Store](https://bstackdemo.com/) using Java, Selenium WebDriver, TestNG, and POM.
 * **RESTful API Contract & Functional Testing:** Performing automated endpoint schema assertion, CRUD operation coverage, and negative scenario validation (**32 API test cases**) on the [Fake Store API](https://fakestoreapi.com) via Postman collections and Newman CLI.
 * **Rigorous Defect & Requirements Management:** Enforcing 100% bidirectional traceability across all **8 User Stories** and **120 unique test cases** using **Xray Cloud** and **Atlassian Jira**, tracking **16 logged defects** with full reproduction steps and evidence.
 
 ---
 
-## 👥 Dedicated QA Engineering Team
+## 👥 Dedicated QA Engineering Team & Specialization
 
 | Name | Role | Core Deliverables / Responsibilities |
 | :--- | :--- | :--- |
-| **Ahmed HossamEldin Ahmed** | **Team Leader / QC** | Master Test Plan, E2E & Cross-Browser Testing, Automation Framework Architecture, Jira & Xray Management |
-| **Yossef Ayman Mohamed** | **QC Engineer** | User Authentication Manual & Automated Suite, Cucumber BDD Scenarios, Defect Logging |
-| **Gehad Khamis Mahmoud** | **QC Engineer** | Product Catalog & Filtering Manual & Automated Suite, POM Implementation, Jira Defect Tracking |
-| **Wafik Adel Razk** | **QC Engineer** | Shopping Cart & Wishlist Manual & Automated Suite, API Test Design & Execution |
-| **Gana EmadEldin** | **QC Engineer** | Checkout Flow & Order History Manual & Automated Suite, API Collection & Documentation |
+| **Ahmed HossamEldin Ahmed** | **Team Leader / QC** | Master Test Plan, E2E & Cross-Browser Manual Testing, REST API Testing & Postman Execution, Jira & Xray Management |
+| **Yossef Ayman Mohamed** | **QC Engineer** | User Authentication (Manual UI) & Core UI Automation Engineer (Java / Selenium POM & TestNG) |
+| **Gehad Khamis Mahmoud** | **QC Engineer** | Product Catalog & Filtering (Manual UI) & Core UI Automation Engineer (Java / Selenium POM & TestNG) |
+| **Wafik Adel Razk** | **QC Engineer** | Shopping Cart & Wishlist (Manual UI) & REST API Testing Engineer (Fake Store API Design & Execution) |
+| **Gana EmadEldin** | **QC Engineer** | Checkout Flow & Order History (Manual UI) & REST API Testing Engineer (Postman Collections & API Docs) |
 
 ---
 
@@ -70,24 +73,22 @@ This project defines, executes, and automates a multi-tier Quality Assurance str
 
 ## 🛠️ Technology Stack & Framework Architecture
 
-```text
-                       [ TestNG Suite Runner (testng.xml) ]
-                                        │
-                                        ▼
-                        [ Automated Test Classes (57 Tests) ]
-             (Authentication | ProductCatalog | Cart_Wishlist | Checkout)
-                                        │
-                                        ▼
-                          [ Page Object Model (8 Pages) ]
-                    (Encapsulated Locators & UI Interactions)
-                                        │
-                                        ▼
-                      [ DriverManager & Explicit WaitHelper ]
-                   (Selenium WebDriver 4 + Explicit Waits)
-                                        │
-                                        ▼
-                      [ TestNG HTML Reports & Xray Execution ]
-```
+                           [ TestNG Suite Runner (testng.xml) ]
+                                            │
+                                            ▼
+                           [ Automated Test Classes (59 @Tests) ]
+                 (Authentication | ProductCatalog | Cart_Wishlist | Checkout)
+                                            │
+                                            ▼
+                              [ Page Object Model (8 Pages) ]
+                        (Encapsulated Locators & UI Interactions)
+                                            │
+                                            ▼
+                          [ DriverManager & Explicit WaitHelper ]
+                       (Selenium WebDriver 4 + Explicit Waits)
+                                            │
+                                            ▼
+                          [ TestNG HTML Reports & Xray Execution ]
 
 * **Programming Language:** Java 17 (LTS)
 * **Build & Dependency Management:** Apache Maven
@@ -101,43 +102,41 @@ This project defines, executes, and automates a multi-tier Quality Assurance str
 
 ## 📁 Repository Directory Structure
 
-```text
-DEPI-FinalProject/
-│
-├── documentation/
-│   ├── DEPI Graduation Project - Test Plan.pdf         # Approved Master QA Test Plan
-│   └── README.md
-│
-├── Manual Testing/
-│   ├── BrowserStack_Demo_Test_Cases_Team.xlsx          # 88 Manual UI Test Cases across 5 modules
-│   ├── BrowserStack_Demo_Bug_Report_Team.xlsx          # 14 Logged UI Defects mapped to Jira
-│   └── README.md
-│
-├── API Testing/
-│   ├── FakeStore_API_Test.xlsx                         # 32 REST API Test Cases & 2 Defect Logs
-│   ├── Postman/
-│   │   ├── DEPI_FakeStore_API_Collection.postman_collection.json
-│   │   └── FakeStore_Env.postman_environment.json
-│   └── README.md
-│
-├── Automation/
-│   ├── pom.xml                                         # Maven build & Surefire TestNG configuration
-│   ├── testng.xml                                      # Full regression suite XML runner
-│   ├── src/
-│   │   ├── main/java/Pages/                            # 8 Page Object Model (POM) classes
-│   │   └── test/
-│   │       ├── java/                                   # DriverManager & 4 TestNG test suites (57 tests)
-│   │       └── resources/features/catalog/             # Gherkin BDD feature specification
-│   └── README.md
-│
-├── Jira/
-│   ├── Import_CSVs/                                    # Bulk CSV imports (120 Test Cases & 16 Bugs)
-│   ├── Xray_Reports/                                   # Exported RTM & Test Executions CSV reports
-│   ├── Evidence_Screenshots/                           # Xray Coverage, Executions & Jira Summary screenshots
-│   └── README.md
-│
-└── README.md                                           # Main project documentation
-```
+    DEPI-FinalProject/
+    │
+    ├── documentation/
+    │   ├── DEPI Graduation Project - Test Plan.pdf         # Approved Master QA Test Plan
+    │   └── README.md
+    │
+    ├── Manual Testing/
+    │   ├── BrowserStack_Demo_Test_Cases_Team.xlsx          # 88 Manual UI Test Cases across 5 modules
+    │   ├── BrowserStack_Demo_Bug_Report_Team.xlsx          # 14 Logged UI Defects mapped to Jira
+    │   └── README.md
+    │
+    ├── API Testing/
+    │   ├── FakeStore_API_Test.xlsx                         # 32 REST API Test Cases & 2 Defect Logs
+    │   ├── Postman/
+    │   │   ├── DEPI_FakeStore_API_Collection.postman_collection.json
+    │   │   └── FakeStore_Env.postman_environment.json
+    │   └── README.md
+    │
+    ├── Automation/
+    │   ├── pom.xml                                         # Maven build & Surefire TestNG configuration
+    │   ├── testng.xml                                      # Full regression suite XML runner
+    │   ├── src/
+    │   │   ├── main/java/Pages/                            # 8 Page Object Model (POM) classes
+    │   │   └── test/
+    │   │       ├── java/                                   # DriverManager & 4 TestNG test suites (59 @Tests)
+    │   │       └── resources/features/catalog/             # Gherkin BDD feature specification
+    │   └── README.md
+    │
+    ├── Jira/
+    │   ├── Import_CSVs/                                    # Bulk CSV imports (120 Test Cases & 16 Bugs)
+    │   ├── Xray_Reports/                                   # Exported RTM & Test Executions CSV reports
+    │   ├── Evidence_Screenshots/                           # Xray Coverage, Executions & Jira Summary screenshots
+    │   └── README.md
+    │
+    └── README.md                                           # Main project documentation
 
 ---
 
@@ -149,8 +148,8 @@ The project was delivered across four structured sprints in Jira (`BSTACK`) with
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Sprint 1** | **Test Planning & Setup** | — | — | — | — | — | Master QA Test Plan approved (`PDF`), 8 User Stories created in Jira. |
 | **Sprint 2** | **Manual UI Testing** | `BSTACK-104` | 88 | 74 | 14 | **84.09%** | Executed 88 cross-browser UI cases; logged **14 UI Bugs** in Excel & Jira. |
-| **Sprint 3** | **REST API Testing** | `BSTACK-154` | 32 | 30 | 2 | **93.75%** | Executed 32 FakeStore API tests; logged **2 API Bugs** (`BSTACK-155`, `BSTACK-156`). |
-| **Sprint 4** | **UI Automation** | `BSTACK-162` | 56 | 56 | 0 | **100%** | Built Java/Selenium POM framework (**57 TestNG methods**) & exported RTM. |
+| **Sprint 3** | **REST API Testing** | `BSTACK-154` | 32 | 30 | 2 | **93.75%** | Executed 32 FakeStore API tests (Ahmed, Wafik & Gana); logged **2 API Bugs** (`BSTACK-155`, `BSTACK-156`). |
+| **Sprint 4** | **UI Automation** | `BSTACK-162` | 56 | 56 | 0 | **100%** | Built Java/Selenium POM framework (Yossef & Gehad — **59 `@Test` methods**) & exported RTM. |
 
 ---
 
@@ -163,12 +162,12 @@ The project was delivered across four structured sprints in Jira (`BSTACK`) with
 
 | Project Activity / Deliverable | Ahmed Hossam | Yossef Ayman | Gehad Khamis | Wafik Adel | Gana Emad |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Test Plan, Scope & RACI** | **A / R** | C | C | I | I |
+| **Test Plan, Scope & RACI Governance** | **A / R** | C | C | I | I |
 | **Manual UI Test Case Design & Execution** | **A / R** | **R** | **R** | **R** | **R** |
-| **API Design & Postman Collections** | **A** | C | I | **R** | **R** |
-| **Java / Selenium POM Framework** | **A / R** | **R** | **R** | **R** | **R** |
-| **Jira & Xray Traceability / Bug Sync** | **A / R** | C | C | C | C |
-| **Final Regression Sign-Off & Defense** | **A / R** | **R** | **R** | **R** | **R** |
+| **REST API Test Design & Postman Collections** | **A / R** | I | I | **R** | **R** |
+| **Java / Selenium POM Automation Framework** | **A** | **R** | **R** | I | I |
+| **Jira & Xray Traceability & Defect Sync** | **A / R** | C | C | C | C |
+| **Final Documentation, Defense & Sign-Off** | **A / R** | **R** | **R** | **R** | **R** |
 
 ---
 
@@ -183,15 +182,14 @@ All **16 discovered defects** (14 UI + 2 API) are documented in the Excel Bug Lo
 * **Low / Minor:** Cosmetic alignment or minor UX inconvenience.
 
 ### 2. Jira Defect Lifecycle Workflow
-```text
-   [ Open ] ────────► [ In Progress ] ────────► [ Fixed ]
-      ▲                                             │
-      │                                             ▼
-      └────────── [ Reopened ] ◄─────────────── [ Retest ]
-                                                    │
-                                                    ▼
-                                                [ Closed ]
-```
+
+       [ Open ] ────────► [ In Progress ] ────────► [ Fixed ]
+          ▲                                             │
+          │                                             ▼
+          └────────── [ Reopened ] ◄─────────────── [ Retest ]
+                                                        │
+                                                        ▼
+                                                    [ Closed ]
 
 ---
 
@@ -206,7 +204,7 @@ All **16 discovered defects** (14 UI + 2 API) are documented in the Excel Bug Lo
 * **100% Requirements Coverage** achieved across all 8 User Stories in Xray.
 * **Zero (0) Unresolved Blocker defects** remaining at project closure.
 * 100% of planned manual test cases (**88 UI + 32 API = 120**) executed and logged.
-* Core UI regression suite (**57 automated methods**) implemented and passing.
+* Core UI regression suite (**59 automated `@Test` methods**) implemented and passing.
 
 ---
 
@@ -217,27 +215,26 @@ All **16 discovered defects** (14 UI + 2 API) are documented in the Excel Bug Lo
 * **Apache Maven:** Version 3.8+
 * **Browsers:** Mozilla Firefox / Google Chrome
 * **Node.js & Newman (Optional for CLI API execution):**
-  ```bash
-  npm install -g newman newman-reporter-htmlextra
-  ```
 
-### 1. Clone the Repository
-```bash
-git clone [https://github.com/AhmedHossamEldin202/DEPI-FinalProject.git](https://github.com/AhmedHossamEldin202/DEPI-FinalProject.git)
-cd DEPI-FinalProject
-```
+      npm install -g newman newman-reporter-htmlextra
+
+### 1. Clone the Repository (or Access Google Drive Archive)
+* **GitHub Repository:** `https://github.com/AhmedHossamEldin202/DEPI-FinalProject`
+* **Google Drive Deliverables Folder:** `https://drive.google.com/drive/folders/12Nj-HkpWolq6-1CPhiB_-ApLim4x_VYr?usp=sharing`
+
+      git clone https://github.com/AhmedHossamEldin202/DEPI-FinalProject.git
+      cd DEPI-FinalProject
 
 ### 2. Execute Automated UI Regression Tests (TestNG + Maven)
-```bash
-cd Automation
-mvn clean test
-```
+
+      cd Automation
+      mvn clean test
+
 *After execution, open `Automation/target/surefire-reports/emailable-report.html` to view the TestNG HTML summary report.*
 
 ### 3. Execute Automated API Tests via Newman CLI
-```bash
-newman run "API Testing/Postman/DEPI_FakeStore_API_Collection.postman_collection.json" \
-  -e "API Testing/Postman/FakeStore_Env.postman_environment.json" \
-  --reporters cli,htmlextra \
-  --reporter-htmlextra-export reports/api-report.html
-```
+
+      newman run "API Testing/Postman/DEPI_FakeStore_API_Collection.postman_collection.json" \
+        -e "API Testing/Postman/FakeStore_Env.postman_environment.json" \
+        --reporters cli,htmlextra \
+        --reporter-htmlextra-export reports/api-report.html
