@@ -1,5 +1,5 @@
-# �� Enterprise Automated Web &amp; API Testing Framework
-### Digital Egypt Pioneers Initiative (DEPI) — Graduation Project (QA Track)
+ �� Enterprise Automated Web &amp; API Testing Framework
+ Digital Egypt Pioneers Initiative (DEPI) — Graduation Project (QA Track)
 [![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=for-the-
 badge&amp;logo=openjdk&amp;logoColor=white)](https://www.oracle.com/java/)
 [![Selenium](https://img.shields.io/badge/Selenium_WebDriver-4.x-43B02A?style=for-the-
