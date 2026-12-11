@@ -1,56 +1,63 @@
-# DEPI Graduation Project — Sprint 3: Fake Store API Testing
+<div align="center">
+  <h1>REST API Testing</h1>
+  <p><strong>Enterprise End-to-End QA Framework · DEPI · AMIT Learning</strong></p>
+  <p>Sprint 3 · Fake Store API</p>
+  <a href="../README.md">Back to project overview</a>
+</div>
 
-![Postman](https://img.shields.io/badge/Tool-Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![REST API](https://img.shields.io/badge/Testing-REST%20API-005571?style=for-the-badge)
-![Pass Rate](https://img.shields.io/badge/Pass%20Rate-93.75%25-28a745?style=for-the-badge)
-![Status](https://img.shields.io/badge/Sprint%203-Completed-blue?style=for-the-badge)
+---
+
+![Postman](https://img.shields.io/badge/Postman-API_Testing-FF6C37?style=flat-square&logo=postman&logoColor=white)
+![REST](https://img.shields.io/badge/API-REST-2563EB?style=flat-square)
+![Recorded pass rate](https://img.shields.io/badge/Recorded_Pass_Rate-93.75%25-0F766E?style=flat-square)
 
 ## Overview
-This folder contains the API testing deliverables for **Sprint 3** of the **Digital Egypt Pioneers Initiative (DEPI)** Software Testing Graduation Project. Testing was executed against the **Fake Store API** (`https://fakestoreapi.com`) using **Postman** with automated JavaScript assertions (`Post-response` scripts) and environment variables (`FakeStore_Env`).
 
-* **Target SUT:** `https://fakestoreapi.com`
-* **Testing Tool:** Postman
-* **Exit Criteria:** `>= 90%` Pass Rate & `0` Blocker/Critical Bugs *(Met)*
+REST API validation against [Fake Store API](https://fakestoreapi.com/) using Postman, environment variables and JavaScript post-response assertions. This is an independent system under test, not the backend of BrowserStack Demo Store.
 
----
+## Recorded execution results
 
-## Execution Summary
+| Collection folder | Test IDs | Cases | Passed | Failed |
+| --- | --- | ---: | ---: | ---: |
+| Authentication | `API_AUTH_001–005` | 5 | 5 | 0 |
+| Products | `API_PROD_001–012` | 12 | 11 | 1 |
+| Carts | `API_CART_001–008` | 8 | 8 | 0 |
+| Users | `API_USER_001–007` | 7 | 6 | 1 |
+| **Total** | | **32** | **30** | **2** |
 
-| Metric | Value |
-| :--- | :---: |
-| **Total Test Cases** | 32 |
-| **Passed** | 30 |
-| **Failed** | 2 |
-| **Blocked / Not Executed** | 0 |
-| **Pass Rate** | **93.75%** |
-| **Overall Completion** | **100%** |
+**Recorded pass rate:** 93.75% · **Xray execution:** `BSTACK-154`.
 
-### Breakdown by Module
+## Validation scope
 
-| Module | Test IDs | Total | Passed | Failed |
-| :--- | :--- | :---: | :---: | :---: |
-| **01_Authentication** | `API_AUTH_001` – `API_AUTH_005` | 5 | 5 | 0 |
-| **02_Products** | `API_PROD_001` – `API_PROD_012` | 12 | 11 | 1 |
-| **03_Carts** | `API_CART_001` – `API_CART_008` | 8 | 8 | 0 |
-| **04_Users** | `API_USER_001` – `API_USER_007` | 7 | 6 | 1 |
-| **Total** | — | **32** | **30** | **2** |
+- GET, POST, PUT, PATCH and DELETE operations where supported.
+- Authentication, resource retrieval, filtering and mutation responses.
+- HTTP status codes, JSON structure, payload values and response-time checks.
+- Positive and negative scenarios, including invalid resource IDs.
 
----
+## Recorded defects
 
-## Logged Defects (REST Contract Violations)
+| Bug | Test | Endpoint | Expected | Recorded actual |
+| --- | --- | --- | --- | --- |
+| `BUG_API_001` (`BSTACK-155`) | `API_PROD_003` | `GET /products/9999` | 404 Not Found | 200 OK, empty body |
+| `BUG_API_002` (`BSTACK-156`) | `API_USER_003` | `GET /users/9999` | 404 Not Found | 200 OK, null body |
 
-| Bug ID | Related Test ID | Endpoint | Summary | Severity | Priority | Status |
-| :--- | :--- | :--- | :--- | :---: | :---: | :---: |
-| `BUG_API_001` | `API_PROD_003` | `GET /products/9999` | Returns `200 OK` with empty body instead of `404 Not Found` | Minor | P3 - Medium | Open |
-| `BUG_API_002` | `API_USER_003` | `GET /users/9999` | Returns `200 OK` with `null` body instead of `404 Not Found` | Minor | P3 - Medium | Open |
+Both are documented as Minor severity and Medium priority. The expected behavior is based on the project test cases. The current Postman scripts for these two tests accept either 404 or an empty/null body; therefore a new assertion result may differ from the recorded failed case status.
 
----
+## Artifacts
 
-## Folder Structure
+| File | Description |
+| --- | --- |
+| [API test workbook](FakeStore_API_Test.xlsx) | Summary_Dashboard, API_Test_Cases and Bug_Reports_Log |
+| [Postman collection](Postman/DEPI_FakeStore_API_Collection.postman_collection.json) | 32 requests organized into four folders |
+| [Postman environment](Postman/FakeStore_Env.postman_environment.json) | Environment configuration |
+| [Xray execution report](../Jira/Xray_Reports/Test%20Executions%20Report.csv) | Recorded execution results |
 
-```text
-API Testing/
-├── DEPI_FakeStore_API_Collection.postman_collection.json
-├── FakeStore_Env.postman_environment.json
-├── DEPI_FakeStore_API_Test_Cases_Updated.xlsx
-└── README.md
+## Run in Postman
+
+1. Import the collection and environment files.
+2. Select `FakeStore_Env` and verify `baseUrl` is `https://fakestoreapi.com`.
+3. Select an individual request and click **Send**, or run the collection using Collection Runner.
+4. Inspect the status code, response body, and **Test Results**. Review assertions under **Scripts → Post-response**.
+5. Compare the new results with the expected behavior in the workbook.
+
+> Recorded results are not live assertion counts. A request can have multiple assertions. External network errors and security challenges may affect execution. Demo mutation responses do not establish persistent database changes.
