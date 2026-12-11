@@ -1,75 +1,62 @@
-# DEPI Graduation Project — Manual Functional Testing (BrowserStack Demo Store)
+<div align="center">
+  <h1>Manual Functional Testing</h1>
+  <p><strong>Enterprise End-to-End QA Framework · DEPI · AMIT Learning</strong></p>
+  <p>Sprint 2 · BrowserStack Demo Store</p>
+  <a href="../README.md">Back to project overview</a>
+</div>
 
-![Manual Testing](https://img.shields.io/badge/Testing-Manual%20Functional-0052CC?style=for-the-badge)
-![Jira](https://img.shields.io/badge/Bug%20Tracking-Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white)
-![Excel](https://img.shields.io/badge/Documentation-Microsoft%20Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
-![Pass Rate](https://img.shields.io/badge/Pass%20Rate-84.09%25-blue?style=for-the-badge)
+---
+
+![Manual testing](https://img.shields.io/badge/Testing-Manual-2563EB?style=flat-square)
+![Excel](https://img.shields.io/badge/Artifacts-Excel-217346?style=flat-square)
+![Recorded pass rate](https://img.shields.io/badge/Recorded_Pass_Rate-84.09%25-0F766E?style=flat-square)
 
 ## Overview
-This folder contains the **Manual Functional Testing Suite** for the **BrowserStack Demo Store** (`https://bstackdemo.com/`), developed as part of the **Digital Egypt Pioneers Initiative (DEPI)** Software Testing Graduation Project.
 
-The suite covers end-to-end desktop functional validation across major browsers on **Windows 10/11**, ensuring core e-commerce workflows, UI state transitions, edge cases, and defect traceability meet project quality standards.
+Black-box functional testing of the [BrowserStack Demo Store](https://bstackdemo.com/) covering desktop e-commerce workflows, positive and negative scenarios, and cross-browser checks.
 
----
+## Recorded execution results
 
-## Test Environment
-* **Target SUT:** [BrowserStack Demo Store](https://bstackdemo.com/)
-* **Operating Systems:** Windows 10 / Windows 11 (Desktop)
-* **Browsers Covered:** Google Chrome, Brave, Microsoft Edge, Mozilla Firefox
-* **Tools Used:** Microsoft Excel (Test Case Design & Defect Log), Atlassian Jira (Defect Tracking & Sprint Management)
+| Module | Cases | Passed | Failed |
+| --- | ---: | ---: | ---: |
+| Authentication & accounts | 18 | 15 | 3 |
+| Product catalog, filters & sorting | 17 | 15 | 2 |
+| Shopping cart & wishlist | 23 | 21 | 2 |
+| Checkout & order history | 19 | 14 | 5 |
+| E2E integration & cross-browser | 11 | 9 | 2 |
+| **Total** | **88** | **74** | **14** |
 
----
+**Recorded pass rate:** 84.09% · **Xray execution:** `BSTACK-104`.
 
-## Execution Summary
+## Test scope
 
-| Metric | Value |
-| :--- | :---: |
-| **Total Test Cases** | 88 |
-| **Passed** | 74 |
-| **Failed** | 14 |
-| **Pass Rate** | **84.09%** |
-| **Total Logged Bugs** | **14** (13 Open, 1 Blocked) |
+- Authentication: valid/invalid sign-in, locked users and session behavior.
+- Catalog: vendor filtering and price sorting.
+- Cart and wishlist: item addition/removal, quantities, totals and favourites.
+- Checkout: shipping form validation, confirmation and order history.
+- End-to-end user journeys and manual browser compatibility checks (Chrome, Brave, Edge and Firefox; Windows desktop).
 
-### Breakdown by Module
+## Defect reporting
 
-| Module | Owner | Total Cases | Passed | Failed |
-| :--- | :--- | :---: | :---: | :---: |
-| **E2E Integration & Cross-Browser** | Ahmed HossamEldin | 11 | 9 | 2 |
-| **User Authentication & Accounts** | Yossef Ayman | 18 | 15 | 3 |
-| **Product Catalog, Filters & Sorting** | Gehad Khamis Mahmoud | 17 | 15 | 2 |
-| **Shopping Cart & Wishlist** | Wafik Adel | 23 | 21 | 2 |
-| **Checkout Flow & Order History** | Gana Emad Eldin | 19 | 14 | 5 |
-| **Total** | — | **88** | **74** | **14** |
+The defect workbook records 14 UI defects: 4 High, 6 Medium and 4 Low severity. The workbook records 13 Open and 1 Blocked; these are historical workbook statuses, not live Jira statuses.
 
-### Defect Severity Breakdown
-* **High:** 4
-* **Medium:** 6
-* **Low:** 4
+Each report includes reproduction steps, expected and actual results, severity, priority, environment and the related test case ID.
 
----
+## Artifacts
 
-## Scope & Deliverables
+| File | Description |
+| --- | --- |
+| [Test cases workbook](BrowserStack_Demo_Test_Cases_Team.xlsx) | 88 cases across five module worksheets, plus a reusable template |
+| [Defect report workbook](BrowserStack_Demo_Bug_Report_Team.xlsx) | 14 defect records, plus a reporting template |
+| [Jira & Xray evidence](../Jira/README.md) | Import CSVs, execution reports and traceability |
+| [Master test plan](../documentation/Test%20Plan.pdf) | Scope, approach and planning |
 
-### 1. Detailed Test Case Design (`BrowserStack_Demo_Test_Cases_Team.xlsx`)
-Structured test scenarios documenting **Test IDs, Test Case Names, Pre-conditions, Roles, Test Data, Steps/Actions, Expected Results, Actual Results, Statuses, Priorities, Created By, and Types**, covering:
-* **E2E Integration & Cross-Browser:** Full user journeys and behavioral consistency across Chrome, Brave, Edge, and Firefox.
-* **User Authentication & Accounts:** Valid/invalid login, locked users, and session persistence.
-* **Product Catalog, Filters & Sorting:** Vendor filtering (Apple, Samsung, Google, OnePlus) and price sorting.
-* **Shopping Cart & Wishlist:** Add/remove items, quantity updates, subtotal calculation, and favorites management.
-* **Checkout Flow & Order History:** Shipping form validation, order submission, confirmation receipt, and order history tracking.
+## How to review or execute
 
-### 2. Exploratory Testing & Edge-Case Analysis
-Ad-hoc functional verification targeting UI state transitions, boundary conditions, negative input handling, and dynamic Single-Page Application (SPA) reactivity.
+1. Open the test cases workbook and select the relevant module worksheet (exclude the template from counts).
+2. Review preconditions, test data, steps and expected results.
+3. Open the demo site in the required browser and execute the steps.
+4. Capture the actual result and record Pass, Fail or Blocked as appropriate.
+5. Document reproducible defects and link them to the associated test case in Jira/Xray.
 
-### 3. Defect Management & Jira Traceability (`BrowserStack_Demo_Bug_Report_Team.xlsx`)
-Formal **Bug Reports Log** documenting **Bug IDs, Related Test Case IDs, Bug Titles, Modules, Pre-conditions, Steps to Reproduce, Expected vs. Actual Results, Severity, Priority, Lifecycle Statuses, Environments, and Reported By**, cross-referenced with **Atlassian Jira**.
-
----
-
-## Folder Structure
-
-```text
-Manual Testing/
-├── BrowserStack_Demo_Test_Cases_Team.xlsx
-├── BrowserStack_Demo_Bug_Report_Team.xlsx
-└── README.md
+> The results above are recorded project evidence. A new execution may produce different results because the target is an external demo application.
