@@ -1,1 +1,52 @@
-.idea
+# Java & Maven
+target/
+*.class
+*.log
+
+# Test execution reports
+test-output/
+surefire-reports/
+reports/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Visual Studio Code
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+~$*
+
+# Website dependencies and build output
+node_modules/
+dist/
+.cache/
+
+# Raw video recordings
+*.mp4
+*.avi
+*.mov
+*.mkv
